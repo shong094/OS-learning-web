@@ -242,9 +242,9 @@
           ${topic.sections
             .map(
               (section) => `
-                <article>
+                <article class="${section.table ? "is-wide" : ""}">
                   <h3>${section.heading}</h3>
-                  <p>${section.body}</p>
+                  ${renderSectionContent(section)}
                 </article>
               `
             )
@@ -281,6 +281,38 @@
     if (topic.simulation) {
       setupSimulation(topic.simulation);
     }
+  }
+
+  function renderSectionContent(section) {
+    const { body, points, table, note } = section;
+    return [
+      body ? `<p>${body}</p>` : "",
+      points
+        ? `<ul class="point-list">${points
+            .map((point) => `<li><strong>${point.term}</strong><span>${point.text}</span></li>`)
+            .join("")}</ul>`
+        : "",
+      table
+        ? `
+          <div class="table-scroll" tabindex="0" role="region" aria-label="${escapeAttribute(section.heading)}">
+            <table class="compare-table">
+              <thead>
+                <tr>${table.headers.map((cell) => `<th scope="col">${cell}</th>`).join("")}</tr>
+              </thead>
+              <tbody>
+                ${table.rows
+                  .map(
+                    ([label, ...cells]) =>
+                      `<tr><th scope="row">${label}</th>${cells.map((cell) => `<td>${cell}</td>`).join("")}</tr>`
+                  )
+                  .join("")}
+              </tbody>
+            </table>
+          </div>
+        `
+        : "",
+      note ? `<p>${note}</p>` : ""
+    ].join("");
   }
 
   function renderVisualBlock(topic) {

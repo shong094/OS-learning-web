@@ -32,7 +32,7 @@ http://127.0.0.1:8000/index.html
 - `order`：主題在單元內的預設排序，數字越小越前面
 - `title` / `shortTitle`：章節標題
 - `category`：主題分類
-- `sections`：觀念段落
+- `sections`：觀念段落；可用 `body`（文字）、`points`（列點，每項有 `term`、`text`）、`table`（比較表，有 `headers`、`rows`）、`note`（補充），可混用
 - `pseudocode`：程式碼或演算法流程
 - `quiz`：自我測驗
 

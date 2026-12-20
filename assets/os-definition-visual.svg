@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 520" role="img" aria-labelledby="title desc">
+  <title id="title">Computer system layers</title>
+  <desc id="desc">Users, application programs, operating system and hardware stacked from top to bottom, with the operating system between applications and hardware.</desc>
+  <rect width="760" height="520" fill="#eaf0ef"/>
+  <rect x="60" y="24" width="640" height="66" rx="8" fill="#d7e7f7" stroke="#1f2522" stroke-width="4"/>
+  <text x="380" y="52" text-anchor="middle" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#1f2522">Users</text>
+  <text x="380" y="76" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" fill="#63706a">people, machines, other computers</text>
+  <rect x="60" y="132" width="640" height="76" rx="8" fill="#ffffff" stroke="#1f2522" stroke-width="4"/>
+  <text x="380" y="164" text-anchor="middle" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#1f2522">Application Programs</text>
+  <text x="380" y="192" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" fill="#63706a">browser, compiler, editor, database</text>
+  <text x="500" y="236" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" fill="#1f2522">system call</text>
+  <rect x="60" y="250" width="640" height="116" rx="8" fill="#2f6f4e" stroke="#1f2522" stroke-width="4"/>
+  <text x="380" y="284" text-anchor="middle" font-family="Arial, sans-serif" font-size="24" font-weight="700" fill="#ffffff">Operating System</text>
+  <rect x="80" y="304" width="290" height="44" rx="8" fill="#f2c14e" stroke="#1f2522" stroke-width="3"/>
+  <text x="225" y="332" text-anchor="middle" font-family="Arial, sans-serif" font-size="18" font-weight="700" fill="#1f2522">Resource Allocator</text>
+  <rect x="390" y="304" width="290" height="44" rx="8" fill="#f2c14e" stroke="#1f2522" stroke-width="3"/>
+  <text x="535" y="332" text-anchor="middle" font-family="Arial, sans-serif" font-size="18" font-weight="700" fill="#1f2522">Control Program</text>
+  <rect x="60" y="408" width="640" height="92" rx="8" fill="#ffffff" stroke="#1f2522" stroke-width="4"/>
+  <text x="380" y="434" text-anchor="middle" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#1f2522">Hardware</text>
+  <rect x="80" y="448" width="135" height="38" rx="8" fill="#efd5cf" stroke="#1f2522" stroke-width="3"/>
+  <text x="147.5" y="473" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#1f2522">CPU</text>
+  <rect x="235" y="448" width="135" height="38" rx="8" fill="#efd5cf" stroke="#1f2522" stroke-width="3"/>
+  <text x="302.5" y="473" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#1f2522">Memory</text>
+  <rect x="390" y="448" width="135" height="38" rx="8" fill="#efd5cf" stroke="#1f2522" stroke-width="3"/>
+  <text x="457.5" y="473" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#1f2522">I/O Devices</text>
+  <rect x="545" y="448" width="135" height="38" rx="8" fill="#efd5cf" stroke="#1f2522" stroke-width="3"/>
+  <text x="612.5" y="473" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#1f2522">Storage</text>
+  <path d="M380 96V126M372 105l8-9 8 9M372 117l8 9 8-9" fill="none" stroke="#1f2522" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M380 214V244M372 223l8-9 8 9M372 235l8 9 8-9" fill="none" stroke="#1f2522" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M380 372V402M372 381l8-9 8 9M372 393l8 9 8-9" fill="none" stroke="#1f2522" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

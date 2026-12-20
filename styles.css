@@ -568,6 +568,69 @@ a {
   line-height: 1.8;
 }
 
+.concept-list article {
+  min-width: 0;
+}
+
+.concept-list .is-wide {
+  grid-column: 1 / -1;
+}
+
+.concept-list p + .point-list,
+.concept-list p + .table-scroll,
+.point-list + p,
+.table-scroll + p {
+  margin-top: 12px;
+}
+
+.point-list {
+  display: grid;
+  gap: 12px;
+  margin: 0;
+  padding-left: 20px;
+  line-height: 1.7;
+}
+
+.point-list strong,
+.point-list span {
+  display: block;
+}
+
+.point-list span {
+  color: var(--muted);
+}
+
+.table-scroll {
+  overflow-x: auto;
+}
+
+.compare-table {
+  width: 100%;
+  min-width: 480px;
+  border-collapse: collapse;
+  line-height: 1.7;
+}
+
+.compare-table th,
+.compare-table td {
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  text-align: left;
+  vertical-align: top;
+}
+
+.compare-table thead th {
+  background: #eaf0ef;
+}
+
+.compare-table tbody th {
+  width: 22%;
+}
+
+.compare-table td {
+  color: var(--muted);
+}
+
 pre {
   overflow-x: hidden;
   margin: 0;

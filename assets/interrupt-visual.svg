@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 470" role="img" aria-labelledby="title desc">
+  <title id="title">Hardware and software interrupts</title>
+  <desc id="desc">Hardware interrupts come from devices outside the running program, software interrupts come from the running program itself, and both transfer control to the operating system.</desc>
+  <rect width="760" height="470" fill="#eaf0ef"/>
+  <rect x="30" y="24" width="340" height="256" rx="8" fill="#d7e7f7" stroke="#1f2522" stroke-width="4"/>
+  <text x="200" y="58" text-anchor="middle" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#1f2522">Hardware Interrupt</text>
+  <text x="200" y="84" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" fill="#63706a">signal from a device</text>
+  <rect x="60" y="104" width="280" height="42" rx="8" fill="#ffffff" stroke="#1f2522" stroke-width="3"/>
+  <text x="200" y="131" text-anchor="middle" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#1f2522">I/O device completes</text>
+  <rect x="60" y="160" width="280" height="42" rx="8" fill="#ffffff" stroke="#1f2522" stroke-width="3"/>
+  <text x="200" y="187" text-anchor="middle" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#1f2522">Timer expires</text>
+  <rect x="60" y="216" width="280" height="42" rx="8" fill="#ffffff" stroke="#1f2522" stroke-width="3"/>
+  <text x="200" y="243" text-anchor="middle" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#1f2522">Keyboard / mouse input</text>
+  <path d="M200 288V322M191 312l9 10 9-10" fill="none" stroke="#1f2522" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="390" y="24" width="340" height="256" rx="8" fill="#efd5cf" stroke="#1f2522" stroke-width="4"/>
+  <text x="560" y="58" text-anchor="middle" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#1f2522">Software Interrupt (Trap)</text>
+  <text x="560" y="84" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" fill="#63706a">caused by the running program</text>
+  <rect x="420" y="104" width="280" height="42" rx="8" fill="#ffffff" stroke="#1f2522" stroke-width="3"/>
+  <text x="560" y="131" text-anchor="middle" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#1f2522">System call</text>
+  <rect x="420" y="160" width="280" height="42" rx="8" fill="#ffffff" stroke="#1f2522" stroke-width="3"/>
+  <text x="560" y="187" text-anchor="middle" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#1f2522">Divide by zero</text>
+  <rect x="420" y="216" width="280" height="42" rx="8" fill="#ffffff" stroke="#1f2522" stroke-width="3"/>
+  <text x="560" y="243" text-anchor="middle" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#1f2522">Invalid memory access</text>
+  <path d="M560 288V322M551 312l9 10 9-10" fill="none" stroke="#1f2522" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="30" y="330" width="700" height="50" rx="8" fill="#f2c14e" stroke="#1f2522" stroke-width="4"/>
+  <text x="380" y="362" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" font-weight="700" fill="#1f2522">CPU pauses the current program</text>
+  <path d="M380 386V404M371 394l9 10 9-10" fill="none" stroke="#1f2522" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="30" y="410" width="700" height="44" rx="8" fill="#2f6f4e" stroke="#1f2522" stroke-width="4"/>
+  <text x="380" y="439" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" font-weight="700" fill="#ffffff">Operating System takes over</text>
+</svg>

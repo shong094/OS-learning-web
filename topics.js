@@ -5,7 +5,317 @@ window.OS_UNITS = [
     title: "作業系統結構",
     shortTitle: "OS 結構",
     summary: "第一章：整理作業系統結構的各個單元概念。",
-    topics: []
+    topics: [
+      {
+        id: "os-definition",
+        order: 10,
+        status: "已加入",
+        title: "作業系統的定義",
+        shortTitle: "作業系統的定義",
+        category: "作業系統概論",
+        summary:
+          "從電腦系統的四層架構出發，理解作業系統位在使用者程式與硬體之間，負責分配資源、控制程式執行，並提供方便的使用環境。",
+        estimatedMinutes: 12,
+        tags: ["Computer System", "Resource Allocator", "Control Program", "Kernel"],
+        objectives: [
+          "說出電腦系統的四個組成部分與彼此的關係",
+          "理解作業系統在使用者程式與硬體之間的定位",
+          "分辨 resource allocator 與 control program 兩種角色",
+          "知道 kernel、system program 與 application program 的差別"
+        ],
+        sections: [
+          {
+            heading: "電腦系統的架構",
+            body:
+              "電腦系統可以分成四個部分，由上到下是：",
+            table: {
+              headers: ["組成", "說明"],
+              rows: [
+                [
+                  "Users（使用者）",
+                  "使用電腦的人、機器或其他電腦"
+                ],
+                [
+                  "Application Programs（應用程式）",
+                  "用來解決使用者的問題，例如瀏覽器、編譯器、資料庫"
+                ],
+                [
+                  "Operating System（作業系統）",
+                  "管理硬體，並控制與協調各程式對硬體的使用"
+                ],
+                [
+                  "Hardware（硬體）",
+                  "提供基本運算資源，例如 CPU、memory、I/O devices"
+                ]
+              ]
+            }
+          },
+          {
+            heading: "什麼是作業系統",
+            body:
+              "作業系統是介於使用者（及其程式）與硬體之間的一層軟體，負責管理硬體，並提供程式執行的環境。它本身通常不直接完成使用者的工作，而是讓其他程式能順利完成工作。作業系統並沒有一個大家完全公認的定義，常見的說法是從它的角色來描述。"
+          },
+          {
+            heading: "作業系統的兩種定位",
+            table: {
+              headers: ["比較", "Resource Allocator（資源分配者）", "Control Program（控制程式）"],
+              rows: [
+                [
+                  "關注重點",
+                  "有限的資源要怎麼分配",
+                  "程式執行與 I/O devices 的運作要怎麼控制"
+                ],
+                [
+                  "要解決的問題",
+                  "多個程式同時要求使用 CPU 時間、記憶體、儲存空間、I/O devices",
+                  "程式發生錯誤，或不當使用電腦"
+                ],
+                [
+                  "做法",
+                  "決定資源分給誰、分多少、用多久",
+                  "限制程式能做的事，並控制 I/O 的運作"
+                ],
+                [
+                  "目標",
+                  "在需求衝突時兼顧效率與公平",
+                  "避免單一程式影響其他程式或整個系統"
+                ],
+                [
+                  "例子",
+                  "兩個程式同時要用 CPU，決定誰先執行",
+                  "阻止程式任意改寫其他程式的記憶體"
+                ]
+              ]
+            }
+          },
+          {
+            heading: "作業系統的主要功能",
+            points: [
+              {
+                term: "Process 管理",
+                text: "建立與結束 process，並安排 CPU 排程"
+              },
+              {
+                term: "Memory 管理",
+                text: "決定記憶體空間如何分配與回收"
+              },
+              {
+                term: "檔案與儲存管理",
+                text: "管理檔案、目錄與儲存空間"
+              },
+              {
+                term: "I/O 管理",
+                text: "控制並協調各種 I/O devices"
+              },
+              {
+                term: "Protection 與 Security",
+                text: "控制資源的存取權限，並防範不當使用"
+              }
+            ],
+            note:
+              "應用程式需要這些服務時，會透過 system call 向作業系統提出請求。"
+          },
+          {
+            heading: "作業系統的目標",
+            points: [
+              {
+                term: "Convenience（方便）",
+                text: "讓電腦方便使用；個人電腦較重視方便與反應速度"
+              },
+              {
+                term: "Efficiency（效率）",
+                text: "讓硬體資源有效率地被利用；多人共用的大型系統較重視資源使用率"
+              }
+            ],
+            note:
+              "兩者有時需要取捨，例如行動裝置除了方便，還要考慮省電。"
+          },
+          {
+            heading: "Kernel 與其他程式比較",
+            body:
+              "較狹義的定義認為，作業系統就是 kernel。",
+            table: {
+              headers: ["比較", "Kernel", "System Program", "Application Program"],
+              rows: [
+                [
+                  "是什麼",
+                  "作業系統的核心程式",
+                  "隨作業系統提供、協助系統運作的程式",
+                  "解決使用者問題的程式"
+                ],
+                [
+                  "屬於 kernel 嗎",
+                  "是",
+                  "否",
+                  "否"
+                ],
+                [
+                  "與系統運作的關係",
+                  "開機後一直在執行",
+                  "協助系統運作",
+                  "與系統本身的運作無關"
+                ]
+              ]
+            }
+          }
+        ],
+        visual: {
+          src: "assets/os-definition-visual.svg",
+          alt: "電腦系統四層架構圖，由上到下為使用者、應用程式、作業系統與硬體，作業系統扮演資源分配者與控制程式",
+          caption:
+            "由上到下是使用者、應用程式、作業系統、硬體。應用程式透過 system call 請作業系統提供服務，由作業系統管理底下的硬體資源。"
+        },
+        review: [
+          "電腦系統的四個部分：users、application programs、operating system、hardware。",
+          "作業系統位在程式與硬體之間，管理硬體並提供程式執行的環境。",
+          "Resource allocator 著重資源怎麼分配；control program 著重程式執行與 I/O 的控制，避免錯誤與不當使用。",
+          "兩大目標是 convenience 與 efficiency；狹義的作業系統指一直在執行的 kernel。"
+        ],
+        quiz: [
+          {
+            question: "電腦系統由哪四個部分組成？",
+            answer: "Users、application programs、operating system、hardware。"
+          },
+          {
+            question: "兩個程式同時要用 CPU，由作業系統決定誰先用，這是哪一種角色？",
+            answer: "Resource allocator，因為它在多個需求之間分配有限的 CPU 時間。"
+          },
+          {
+            question: "作業系統阻止程式存取其他程式的記憶體，這主要是哪一種角色？",
+            answer: "Control program，因為它在控制程式執行，避免錯誤或不當使用電腦。"
+          },
+          {
+            question: "Kernel 和 system program 有什麼不同？",
+            answer:
+              "Kernel 是開機後一直在執行的作業系統核心；system program 隨作業系統提供、協助系統運作，但不屬於 kernel。"
+          }
+        ]
+      },
+      {
+        id: "interrupt",
+        order: 20,
+        status: "已加入",
+        title: "中斷 Interrupt",
+        shortTitle: "中斷 Interrupt",
+        category: "中斷機制",
+        summary:
+          "中斷是通知 CPU「有事件需要處理」的機制。依來源可分為硬體中斷與軟體中斷，兩者都會讓控制權轉移到作業系統。",
+        estimatedMinutes: 12,
+        tags: ["Hardware Interrupt", "Software Interrupt", "Trap", "System Call"],
+        objectives: [
+          "理解中斷是什麼，以及作業系統為什麼需要它",
+          "說出硬體中斷的來源與常見例子",
+          "說出軟體中斷（trap）的兩大來源：錯誤與 system call",
+          "能從來源與發生時機分辨硬體中斷與軟體中斷"
+        ],
+        sections: [
+          {
+            heading: "什麼是中斷",
+            body:
+              "中斷是一種事件通知機制。當某個事件需要處理時，CPU 會暫停目前正在執行的程式，把控制權交給作業系統，由作業系統處理該事件。現代作業系統是 interrupt-driven（中斷驅動）的：沒有事件時就等待，有事件發生才由中斷觸發它工作。"
+          },
+          {
+            heading: "為什麼需要中斷：Polling 與 Interrupt 比較",
+            body:
+              "I/O devices 的速度通常遠慢於 CPU，CPU 需要有方法知道裝置何時完成工作。",
+            table: {
+              headers: ["比較", "Polling（輪詢）", "Interrupt（中斷）"],
+              rows: [
+                [
+                  "誰主動",
+                  "CPU 反覆詢問裝置「做完了沒」",
+                  "裝置完成後主動通知 CPU"
+                ],
+                [
+                  "等待期間的 CPU",
+                  "花時間反覆檢查，可能造成浪費",
+                  "可以先執行其他工作"
+                ]
+              ]
+            }
+          },
+          {
+            heading: "硬體中斷與軟體中斷比較",
+            table: {
+              headers: ["比較", "硬體中斷 Hardware Interrupt", "軟體中斷 Software Interrupt（Trap）"],
+              rows: [
+                [
+                  "來源",
+                  "CPU 外部的硬體裝置",
+                  "正在執行的程式"
+                ],
+                [
+                  "發生時機",
+                  "Asynchronous（非同步）：隨時可能發生，與目前的指令沒有直接關係",
+                  "Synchronous（同步）：執行某一道指令的結果"
+                ],
+                [
+                  "目的",
+                  "通知 CPU 有裝置事件發生",
+                  "回報程式錯誤，或請求作業系統服務"
+                ],
+                [
+                  "常見例子",
+                  "磁碟讀寫完成、鍵盤或滑鼠輸入、網路封包抵達、timer 時間到",
+                  "除以零、存取不合法的記憶體位址、system call"
+                ]
+              ]
+            },
+            note:
+              "共同點：兩者都會讓控制權轉移到作業系統。"
+          },
+          {
+            heading: "軟體中斷的兩大來源",
+            points: [
+              {
+                term: "錯誤（Exception）",
+                text: "程式執行時出現異常，例如除以零、存取不合法的記憶體位址。CPU 偵測到後把控制權交給作業系統，由它決定如何處理，例如終止該程式。"
+              },
+              {
+                term: "System Call",
+                text: "使用者程式不能直接執行受保護的操作，例如讀寫檔案或控制 I/O devices。需要時，程式會執行特殊指令主動進入作業系統，由作業系統代為完成。"
+              }
+            ]
+          },
+          {
+            heading: "名詞提醒",
+            body:
+              "不同教材的用詞不完全一致。有些書把 trap 當成軟體中斷的同義詞，有些則把 trap 專指 system call 這類刻意觸發的情況，錯誤則稱為 exception 或 fault。讀題時先看它的來源是外部裝置還是程式本身，比較不會混淆。"
+          }
+        ],
+        visual: {
+          src: "assets/interrupt-visual.svg",
+          alt: "硬體中斷與軟體中斷的來源對照圖，兩者都會讓 CPU 暫停目前程式並把控制權交給作業系統",
+          caption:
+            "左邊的硬體中斷來自外部裝置，右邊的軟體中斷來自執行中的程式；兩者最後都會把控制權交給作業系統。"
+        },
+        review: [
+          "中斷讓 CPU 暫停目前的程式，把控制權交給作業系統處理事件。",
+          "硬體中斷：由外部裝置發出，非同步，例如 I/O 完成、timer 時間到。",
+          "軟體中斷（trap）：由執行中的程式引發，同步，來源是錯誤或 system call。",
+          "中斷發生後如何保存狀態、找到對應的處理程式並返回，屬於中斷處理程序，會在下一個單元說明。"
+        ],
+        quiz: [
+          {
+            question: "磁碟讀取完成後通知 CPU，屬於哪一種中斷？",
+            answer: "硬體中斷，因為訊號來自 CPU 外部的裝置，而且與目前執行的指令沒有直接關係。"
+          },
+          {
+            question: "程式執行除以零，屬於哪一種中斷？",
+            answer: "軟體中斷（trap / exception），因為它是正在執行的指令所造成的錯誤。"
+          },
+          {
+            question: "Timer 時間到產生的中斷，是硬體中斷還是軟體中斷？",
+            answer: "硬體中斷。Timer 是硬體，時間到時會發出訊號通知 CPU，不是由目前執行的指令引發。"
+          },
+          {
+            question: "為什麼說軟體中斷是同步的，硬體中斷是非同步的？",
+            answer:
+              "軟體中斷是執行特定指令的結果，發生位置與程式執行直接相關；硬體中斷由外部裝置決定何時發生，可能出現在程式執行的任何時候。"
+          }
+        ]
+      }
+    ]
   },
   {
     id: "process-synchronization",
@@ -114,22 +424,42 @@ counter = temp;   // write
           {
             heading: "四個區段",
             body:
-              "一個 process 通常會先在 entry section 嘗試取得進入權，進入 critical section 操作 shared data，完成後在 exit section 釋放權限，最後回到 remainder section 執行其他不共享資料的工作。"
+              "一個 process 通常會依序經過：",
+            points: [
+              {
+                term: "Entry section",
+                text: "嘗試取得進入權"
+              },
+              {
+                term: "Critical section",
+                text: "操作 shared data"
+              },
+              {
+                term: "Exit section",
+                text: "釋放權限"
+              },
+              {
+                term: "Remainder section",
+                text: "執行其他不共享資料的工作"
+              }
+            ]
           },
           {
-            heading: "Mutual Exclusion",
-            body:
-              "Mutual exclusion 要求同一時間最多只能有一個 process 在 critical section。這是避免 shared data 被同時改壞的基本要求。"
-          },
-          {
-            heading: "Progress",
-            body:
-              "如果 critical section 沒有人使用，而且有 process 想進入，系統必須能在有限決策中選出下一個進入者，不能被不相關的 process 阻擋。"
-          },
-          {
-            heading: "Bounded Waiting",
-            body:
-              "Bounded waiting 要求 process 提出進入要求後，其他 process 進入 critical section 的次數有上限，避免某個 process 永遠等不到，也就是 starvation。"
+            heading: "三個同步要求",
+            points: [
+              {
+                term: "Mutual Exclusion",
+                text: "同一時間最多只能有一個 process 在 critical section。這是避免 shared data 被同時改壞的基本要求。"
+              },
+              {
+                term: "Progress",
+                text: "如果 critical section 沒有人使用，而且有 process 想進入，系統必須能在有限決策中選出下一個進入者，不能被不相關的 process 阻擋。"
+              },
+              {
+                term: "Bounded Waiting",
+                text: "Process 提出進入要求後，其他 process 進入 critical section 的次數有上限，避免某個 process 永遠等不到，也就是 starvation。"
+              }
+            ]
           }
         ],
         pseudocode: `do {
@@ -200,8 +530,20 @@ counter = temp;   // write
           },
           {
             heading: "三個同步要求",
-            body:
-              "Mutual exclusion：同一時間最多一個 process 在 critical section。Progress：如果 critical section 空著，想進入的 process 不會被無關 process 阻擋。Bounded waiting：一個 process 表明想進入後，不會永遠等不到。"
+            points: [
+              {
+                term: "Mutual exclusion",
+                text: "同一時間最多一個 process 在 critical section。"
+              },
+              {
+                term: "Progress",
+                text: "如果 critical section 空著，想進入的 process 不會被無關 process 阻擋。"
+              },
+              {
+                term: "Bounded waiting",
+                text: "一個 process 表明想進入後，不會永遠等不到。"
+              }
+            ]
           },
           {
             heading: "限制與現代觀點",
@@ -474,9 +816,27 @@ do {
         ],
         sections: [
           {
-            heading: "核心差異",
-            body:
-              "基本版只靠一把 lock，放開後大家自由競爭。Bounded waiting 版本多了 waiting[n]，讓每個想進入的 process 先舉手登記，離開的人會沿著順序找下一位等待者。"
+            heading: "基本版與 Bounded Waiting 版比較",
+            table: {
+              headers: ["比較", "基本版", "Bounded Waiting 版"],
+              rows: [
+                [
+                  "使用的共享變數",
+                  "只有一把 lock",
+                  "lock 加上 waiting[n]"
+                ],
+                [
+                  "等待方式",
+                  "大家自由競爭",
+                  "想進入的 process 先舉手登記"
+                ],
+                [
+                  "離開時",
+                  "放開 lock，所有等待者一起搶",
+                  "沿著順序找下一位等待者並交棒"
+                ]
+              ]
+            }
           },
           {
             heading: "擬人化直覺",
@@ -595,16 +955,50 @@ do {
         },
         sections: [
           {
-            heading: "Binary Semaphore：只有一把鑰匙",
-            body: "Binary semaphore 的 S.value 只會在 0 和 1 之間變化。你可以把它想成門口只有一把鑰匙：拿到鑰匙的 process 可以進 critical section，沒拿到的人就必須等。因為它一次只放一個人進去，所以很常被拿來做 mutual exclusion。"
-          },
-          {
-            heading: "Counting Semaphore：有好幾張資源票",
-            body: "Counting semaphore 的 S.value 可以大於 1，常用來代表目前還剩幾份同類資源。例如系統有 3 台印表機，S.value 一開始就是 3；每個 process 使用一台時執行 wait(S)，用完後 signal(S) 把名額還回去。"
+            heading: "Binary 與 Counting Semaphore 比較",
+            table: {
+              headers: ["比較", "Binary Semaphore", "Counting Semaphore"],
+              rows: [
+                [
+                  "S.value 範圍",
+                  "只在 0 和 1 之間變化",
+                  "可以大於 1"
+                ],
+                [
+                  "直覺",
+                  "門口只有一把鑰匙，拿到的人才能進去",
+                  "有好幾張資源票，代表目前還剩幾份同類資源"
+                ],
+                [
+                  "常見用途",
+                  "一次只放一個 process 進 critical section，做 mutual exclusion",
+                  "管理多份同類資源"
+                ],
+                [
+                  "例子",
+                  "保護一份 shared data",
+                  "3 台印表機：S.value 從 3 開始，使用時 wait(S)，用完後 signal(S)"
+                ]
+              ]
+            }
           },
           {
             heading: "不要把分類和實作混在一起",
-            body: "Binary / Counting 是問「semaphore 管幾個名額？」；Busy waiting / Non-busy waiting 是問「process 沒拿到名額時怎麼等？」所以 binary semaphore 也可以做成 busy waiting 或 block/wakeup 版本，counting semaphore 也一樣。"
+            table: {
+              headers: ["分類方式", "在問什麼"],
+              rows: [
+                [
+                  "Binary / Counting",
+                  "Semaphore 管幾個名額？"
+                ],
+                [
+                  "Busy waiting / Non-busy waiting",
+                  "Process 沒拿到名額時怎麼等？"
+                ]
+              ]
+            },
+            note:
+              "兩種分類互相獨立：binary 和 counting semaphore 都可以做成 busy waiting 或 block/wakeup 版本。"
           }
         ],
         pseudocode: `// Binary semaphore: S.value 只會是 0 或 1
