@@ -331,6 +331,11 @@ a {
   display: none;
 }
 
+.empty-note {
+  margin: 0;
+  color: var(--muted);
+}
+
 .nested-topic-card {
   box-shadow: none;
 }

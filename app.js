@@ -113,6 +113,12 @@
       unitFolder.querySelector('[data-unit-move="down"]').addEventListener("click", () => moveUnit(unitIndex, 1));
 
       const nestedList = unitFolder.querySelector(".nested-topic-list");
+      if (!unit.topics.length) {
+        const emptyNote = document.createElement("p");
+        emptyNote.className = "empty-note";
+        emptyNote.textContent = "這個單元還沒有主題，之後會陸續新增。";
+        nestedList.appendChild(emptyNote);
+      }
       unit.topics.forEach((topic, topicIndex) => {
         nestedList.appendChild(createTopicCard(unit, topic, unitIndex, topicIndex));
       });

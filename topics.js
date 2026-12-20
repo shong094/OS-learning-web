@@ -1,5 +1,13 @@
 window.OS_UNITS = [
   {
+    id: "os-structure",
+    order: 1,
+    title: "作業系統結構",
+    shortTitle: "OS 結構",
+    summary: "第一章：整理作業系統結構的各個單元概念。",
+    topics: []
+  },
+  {
     id: "process-synchronization",
     order: 10,
     title: "行程同步",
