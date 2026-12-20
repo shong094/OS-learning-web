@@ -62,8 +62,14 @@ counter = temp;   // write
 // Actual result: 6`,
         visual: {
           src: "assets/race-condition-visual.svg",
-          alt: "兩個 process 同時讀取並寫回 counter，造成 lost update 的 race condition 圖解"
+          alt: "兩個 process 同時讀取並寫回 counter，造成 lost update 的 race condition 圖解",
+          caption: "P0 和 P1 都讀到舊值 5，各自加 1 後寫回 6；後寫的蓋掉先寫的，其中一次更新就遺失了。"
         },
+        review: [
+          "Race condition 的關鍵是：多個執行單位同時操作 shared data，而且結果取決於執行交錯順序。",
+          "counter++ 看似一行，實際上是 read、modify、write 三步，中間可能被其他執行單位插入。",
+          "解法是找出 critical section，再用 mutual exclusion 保護它。"
+        ],
         quiz: [
           {
             question: "Race condition 的結果為什麼難以預測？",
@@ -133,8 +139,14 @@ counter = temp;   // write
 } while (true);`,
         visual: {
           src: "assets/critical-section-visual.svg",
-          alt: "Process 從 entry section 進入 critical section 再離開到 remainder section 的流程圖"
+          alt: "Process 從 entry section 進入 critical section 再離開到 remainder section 的流程圖",
+          caption: "Process 依序經過 entry、critical、exit、remainder 四個區段；下方三項是好的解法必須同時滿足的條件。"
         },
+        review: [
+          "Entry section 取得進入權，exit section 釋放進入權，中間的 critical section 才會存取 shared data。",
+          "Mutual exclusion 管「同時最多一個」，progress 管「空著時要能選出下一位」，bounded waiting 管「不能無限期被插隊」。",
+          "評估任何同步演算法時，都可以逐一檢查這三個條件。"
+        ],
         quiz: [
           {
             question: "Critical section 通常在保護什麼？",
@@ -205,7 +217,8 @@ counter = temp;   // write
 } while (true);`,
         visual: {
           src: "assets/peterson-visual.svg",
-          alt: "Peterson 演算法中兩個 process 透過 flag 與 turn 協調 critical section"
+          alt: "Peterson 演算法中兩個 process 透過 flag 與 turn 協調 critical section",
+          caption: "兩個 process 都用 flag 表示想進入，再由 turn 決定誰先；被要求禮讓的一方 busy wait，另一方進入 critical section。"
         },
         simulation: {
           metrics: ["flag[0]", "flag[1]", "turn"],
@@ -218,6 +231,11 @@ counter = temp;   // write
             { values: ["false", "true", "0"], lanes: ["離開 critical section", "critical section"] }
           ]
         },
+        review: [
+          "flag[i] 表示「我想進去」，turn = j 表示「你先請」，兩者要搭配使用才能正確同步。",
+          "只有在對方也想進入，而且 turn 指向對方時，自己才需要等待。",
+          "標準版只適用於兩個 process，而且在現代 CPU 的記憶體模型下不能直接照搬使用。"
+        ],
         quiz: [
           {
             question: "Peterson 演算法中，flag[i] = true 代表什麼？",
@@ -296,7 +314,8 @@ counter = temp;   // write
 } while (true);`,
         visual: {
           src: "assets/bakery-visual.svg",
-          alt: "Bakery Algorithm 中多個 process 抽號碼牌並依序進入 critical section"
+          alt: "Bakery Algorithm 中多個 process 抽號碼牌並依序進入 critical section",
+          caption: "每個 process 先抽號碼牌，再比較 (number, process id)；最小的先進入 critical section，其他人依序等待。"
         },
         simulation: {
           metrics: ["number[0]", "number[1]", "number[2]", "目前最小 ticket"],
@@ -310,6 +329,11 @@ counter = temp;   // write
             { values: ["0", "0", "3", "(3, P2)"], lanes: ["remainder section", "離開，number[1] = 0", "critical section"] }
           ]
         },
+        review: [
+          "number[i] 是號碼牌，0 代表目前不想進入；choosing[i] 代表正在抽號碼。",
+          "兩個 process 可能抽到相同號碼，這時由 process id 較小的先進入。",
+          "它把互斥推廣到 n 個 process，並滿足 mutual exclusion、progress 與 bounded waiting。"
+        ],
         quiz: [
           {
             question: "Bakery Algorithm 的 number[i] = 0 代表什麼？",
@@ -389,7 +413,8 @@ do {
 } while (true);`,
         visual: {
           src: "assets/test-and-set-basic-visual.svg",
-          alt: "TestAndSet 基本版中多個 process 同時搶同一把 lock，可能有人一直搶不到"
+          alt: "TestAndSet 基本版中多個 process 同時搶同一把 lock，可能有人一直搶不到",
+          caption: "P0 先摸到 lock 並進入 critical section，P1 和 P2 只能原地重試；atomic 保證互斥，但不保證公平。"
         },
         simulation: {
           metrics: ["lock", "目前持有者", "公平性"],
@@ -402,6 +427,11 @@ do {
             { values: ["true", "P0", "沒有等待上限"], lanes: ["再次搶到", "remainder section", "可能一直等"] }
           ]
         },
+        review: [
+          "TestAndSet 把「讀舊值」和「設成 true」合成一個不可分割的動作。",
+          "回傳 false 代表搶到鎖，可以進入；回傳 true 代表鎖已被占用，要繼續 busy waiting。",
+          "基本版滿足 mutual exclusion，但釋放後大家重新競爭，所以不滿足 bounded waiting。"
+        ],
         quiz: [
           {
             question: "TestAndSet 為什麼能做 mutual exclusion？",
@@ -498,7 +528,8 @@ do {
 } while (true);`,
         visual: {
           src: "assets/test-and-set-waiting-visual.svg",
-          alt: "TestAndSet bounded waiting 版本用 waiting 陣列記錄排隊者並交棒給下一位"
+          alt: "TestAndSet bounded waiting 版本用 waiting 陣列記錄排隊者並交棒給下一位",
+          caption: "P1 和 P2 用 waiting = true 舉手排隊；P0 離開時沿著循環順序找到下一位，直接把進入權交給對方。"
         },
         simulation: {
           metrics: ["lock", "waiting[0..2]", "下一位"],
@@ -512,6 +543,11 @@ do {
             { values: ["false", "[false, false, false]", "沒人等待"], lanes: ["remainder section", "remainder section", "離開並解鎖"] }
           ]
         },
+        review: [
+          "waiting[i] 記錄誰在排隊，key 記錄自己試鎖的結果；兩者任一變成 false，就能結束等待。",
+          "有人等待時，離開者把 waiting[j] 設成 false 來交棒，lock 維持 true；沒人等待時才把 lock 設成 false。",
+          "交棒依循環順序進行，所以每個等待者最多等其他 n - 1 個 process 各進入一次。"
+        ],
         quiz: [
           {
             question: "waiting[i] = true 代表什麼？",
@@ -663,7 +699,8 @@ do {
 } while (true);`,
         visual: {
           src: "assets/semaphore-busy-waiting-visual.svg",
-          alt: "Busy waiting semaphore 中 process 在櫃台前反覆檢查是否有通行名額"
+          alt: "Busy waiting semaphore 中 process 在櫃台前反覆檢查是否有通行名額",
+          caption: "P0 拿走唯一的通行證後 value 變成 0；P1 和 P2 沒有睡眠，而是不斷重新檢查，CPU 就耗在空轉上。"
         },
         simulation: {
           metrics: ["S", "等待方式", "CPU 狀態"],
@@ -676,6 +713,11 @@ do {
             { values: ["0", "P1 拿到票", "P2 仍忙等"], lanes: ["remainder section", "critical section", "busy waiting"] }
           ]
         },
+        review: [
+          "wait(S) 等到 S 大於 0 才執行 S--，signal(S) 則執行 S++ 歸還名額。",
+          "檢查 S 與 S-- 必須以 atomic 方式完成，否則兩個 process 可能同時拿走同一個名額。",
+          "缺點是等待時持續占用 CPU，等待時間越長就浪費越多。"
+        ],
         quiz: [
           {
             question: "Busy waiting 版本的 wait(S) 為什麼浪費 CPU？",
@@ -772,7 +814,8 @@ do {
 } while (true);`,
         visual: {
           src: "assets/semaphore-no-busy-waiting-visual.svg",
-          alt: "不會 busy waiting 的 semaphore 使用 waiting queue、block 與 wakeup 管理等待 process"
+          alt: "不會 busy waiting 的 semaphore 使用 waiting queue、block 與 wakeup 管理等待 process",
+          caption: "等不到資源的 P1 和 P2 進入 waiting queue 睡眠；有人 signal 時，再用 wakeup() 叫醒其中一位。"
         },
         simulation: {
           metrics: ["S.value", "waitingQueue", "CPU 浪費"],
@@ -786,6 +829,11 @@ do {
             { values: ["0", "[]", "wakeup(P2)"], lanes: ["remainder section", "signal(S)", "ready / 被叫醒"] }
           ]
         },
+        review: [
+          "wait(S) 先執行 S.value--，結果小於 0 就加入 waiting queue 並 block()。",
+          "signal(S) 先執行 S.value++，結果小於或等於 0 代表還有人在等，要 wakeup() 其中一位。",
+          "S.value 為負數時，絕對值就是正在等待的 process 數量。"
+        ],
         quiz: [
           {
             question: "不會 busy waiting 的 wait(S) 在 S.value < 0 時做什麼？",
