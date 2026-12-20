@@ -498,6 +498,14 @@ a {
   height: auto;
 }
 
+.visual-caption {
+  max-width: 520px;
+  margin: 12px 0 0;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.7;
+}
+
 .check-list {
   display: grid;
   gap: 12px;

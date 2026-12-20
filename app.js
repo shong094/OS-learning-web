@@ -282,6 +282,7 @@
     return `
       <section class="learning-block visual-block">
         <img src="${topic.visual.src}" alt="${escapeAttribute(topic.visual.alt)}" />
+        ${topic.visual.caption ? `<p class="visual-caption">${topic.visual.caption}</p>` : ""}
       </section>
     `;
   }
