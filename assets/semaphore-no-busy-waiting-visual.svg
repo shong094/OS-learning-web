@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 430" role="img" aria-labelledby="title desc">
+  <title id="title">Semaphore without busy waiting diagram</title>
+  <desc id="desc">Processes that cannot enter are placed in a waiting queue and blocked until signal wakes one process.</desc>
+  <rect width="760" height="430" fill="#eaf0ef"/>
+  <path d="M0 70h760M0 140h760M0 210h760M0 280h760M0 350h760M95 0v430M190 0v430M285 0v430M380 0v430M475 0v430M570 0v430M665 0v430" stroke="#d2ddd8" stroke-width="2"/>
+  <rect x="250" y="34" width="260" height="88" rx="8" fill="#f2c14e" stroke="#1f2522" stroke-width="4"/>
+  <text x="380" y="68" text-anchor="middle" font-family="Arial, sans-serif" font-size="24" font-weight="700" fill="#1f2522">Semaphore S</text>
+  <text x="380" y="98" text-anchor="middle" font-family="Arial, sans-serif" font-size="17" fill="#1f2522">value + waitingQueue</text>
+  <rect x="60" y="154" width="142" height="72" rx="8" fill="#ffffff" stroke="#1f2522" stroke-width="4"/>
+  <text x="131" y="184" text-anchor="middle" font-family="Arial, sans-serif" font-size="23" font-weight="700" fill="#1f2522">P0</text>
+  <text x="131" y="209" text-anchor="middle" font-family="Arial, sans-serif" font-size="15" fill="#63706a">critical</text>
+  <rect x="309" y="154" width="142" height="72" rx="8" fill="#ffffff" stroke="#1f2522" stroke-width="4"/>
+  <text x="380" y="184" text-anchor="middle" font-family="Arial, sans-serif" font-size="23" font-weight="700" fill="#1f2522">P1</text>
+  <text x="380" y="209" text-anchor="middle" font-family="Arial, sans-serif" font-size="15" fill="#63706a">blocked</text>
+  <rect x="558" y="154" width="142" height="72" rx="8" fill="#ffffff" stroke="#1f2522" stroke-width="4"/>
+  <text x="629" y="184" text-anchor="middle" font-family="Arial, sans-serif" font-size="23" font-weight="700" fill="#1f2522">P2</text>
+  <text x="629" y="209" text-anchor="middle" font-family="Arial, sans-serif" font-size="15" fill="#63706a">blocked</text>
+  <rect x="222" y="286" width="316" height="82" rx="8" fill="#2f6f4e" stroke="#1f2522" stroke-width="4"/>
+  <text x="380" y="319" text-anchor="middle" font-family="Arial, sans-serif" font-size="25" font-weight="700" fill="#ffffff">Waiting Queue</text>
+  <text x="380" y="348" text-anchor="middle" font-family="Arial, sans-serif" font-size="17" fill="#eaf0ef">P1 -> P2 sleep here</text>
+  <path d="M380 226v58" stroke="#2f6f4e" stroke-width="5" stroke-linecap="round"/>
+  <path d="m368 270 12 15 12-15" fill="none" stroke="#2f6f4e" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M629 226c-40 36-67 51-96 62" fill="none" stroke="#ba4a3b" stroke-width="5" stroke-linecap="round"/>
+  <path d="m555 293-25-4 17-19" fill="none" stroke="#ba4a3b" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M222 323c-82-9-104-42-92-94" fill="none" stroke="#2a5f8f" stroke-width="5" stroke-linecap="round"/>
+  <path d="m115 246 15-19 13 20" fill="none" stroke="#2a5f8f" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M510 78c58 26 84 54 101 74" fill="none" stroke="#ba4a3b" stroke-width="4" stroke-dasharray="9 8" stroke-linecap="round"/>
+  <path d="M250 78c-58 26-84 54-101 74" fill="none" stroke="#2a5f8f" stroke-width="4" stroke-dasharray="9 8" stroke-linecap="round"/>
+  <rect x="54" y="366" width="148" height="42" rx="21" fill="#d7e7f7" stroke="#1f2522" stroke-width="3"/>
+  <text x="128" y="393" text-anchor="middle" font-family="Arial, sans-serif" font-size="15" font-weight="700" fill="#1f2522">block()</text>
+  <rect x="558" y="366" width="148" height="42" rx="21" fill="#efd5cf" stroke="#1f2522" stroke-width="3"/>
+  <text x="632" y="393" text-anchor="middle" font-family="Arial, sans-serif" font-size="15" font-weight="700" fill="#1f2522">wakeup()</text>
+</svg>

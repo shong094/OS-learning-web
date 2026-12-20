@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>作業系統學習網站</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="#home" aria-label="回到首頁">
+        <span class="brand-mark" aria-hidden="true">OS</span>
+        <span>
+          <strong>作業系統學習網站</strong>
+          <small>Operating Systems Notebook</small>
+        </span>
+      </a>
+      <nav class="topnav" aria-label="主要導覽">
+        <a href="#home">章節</a>
+      </nav>
+    </header>
+
+    <main id="app" class="app-shell" aria-live="polite"></main>
+
+    <template id="home-template">
+      <section class="course-hero">
+        <div class="hero-copy">
+          <p class="eyebrow">可持續擴充的 OS 筆記</p>
+          <h1>把每次學到的作業系統主題整理成可以複習、排序、互動的課程地圖。</h1>
+          <p>
+            目前收錄「行程同步」單元，從 Race Condition、Critical Section 到 Peterson、Bakery、TestAndSet 與 Semaphore。
+            之後新增排程、記憶體、檔案系統等章節時，可以直接修改資料檔並調整顯示順序。
+          </p>
+        </div>
+        <div class="hero-panel" aria-label="作業系統概念圖">
+          <div class="kernel-core">Kernel</div>
+          <div class="orbit orbit-a"><span>Process</span></div>
+          <div class="orbit orbit-b"><span>Memory</span></div>
+          <div class="orbit orbit-c"><span>Sync</span></div>
+          <div class="orbit orbit-d"><span>I/O</span></div>
+        </div>
+      </section>
+
+      <section class="section-band">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Chapter Map</p>
+            <h2>學習章節</h2>
+          </div>
+          <button class="ghost-button" type="button" data-reset-order title="恢復預設順序">
+            <span aria-hidden="true">↺</span>
+            恢復預設
+          </button>
+        </div>
+        <div id="topic-list" class="topic-list"></div>
+      </section>
+    </template>
+
+    <template id="topic-template">
+      <article class="topic-layout">
+        <aside class="topic-sidebar" aria-label="章節導覽">
+          <a class="back-link" href="#home">← 回章節地圖</a>
+          <div id="sidebar-topics" class="sidebar-topics"></div>
+        </aside>
+        <section class="topic-content" id="topic-content"></section>
+      </article>
+    </template>
+
+    <script src="topics.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>

@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 430" role="img" aria-labelledby="title desc">
+  <title id="title">Peterson algorithm synchronization diagram</title>
+  <desc id="desc">Two processes coordinate through flag array and turn variable before entering one critical section.</desc>
+  <rect width="760" height="430" fill="#eaf0ef"/>
+  <path d="M0 70h760M0 140h760M0 210h760M0 280h760M0 350h760M95 0v430M190 0v430M285 0v430M380 0v430M475 0v430M570 0v430M665 0v430" stroke="#d2ddd8" stroke-width="2"/>
+  <rect x="52" y="58" width="192" height="112" rx="8" fill="#ffffff" stroke="#1f2522" stroke-width="4"/>
+  <text x="148" y="108" text-anchor="middle" font-family="Arial, sans-serif" font-size="28" font-weight="700" fill="#1f2522">P0</text>
+  <text x="148" y="140" text-anchor="middle" font-family="Arial, sans-serif" font-size="18" fill="#63706a">flag[0] = true</text>
+  <rect x="516" y="58" width="192" height="112" rx="8" fill="#ffffff" stroke="#1f2522" stroke-width="4"/>
+  <text x="612" y="108" text-anchor="middle" font-family="Arial, sans-serif" font-size="28" font-weight="700" fill="#1f2522">P1</text>
+  <text x="612" y="140" text-anchor="middle" font-family="Arial, sans-serif" font-size="18" fill="#63706a">flag[1] = true</text>
+  <rect x="288" y="74" width="184" height="80" rx="8" fill="#f2c14e" stroke="#1f2522" stroke-width="4"/>
+  <text x="380" y="108" text-anchor="middle" font-family="Arial, sans-serif" font-size="23" font-weight="700" fill="#1f2522">turn</text>
+  <text x="380" y="137" text-anchor="middle" font-family="Arial, sans-serif" font-size="18" fill="#1f2522">禮讓對方</text>
+  <path d="M244 114h42" stroke="#1f2522" stroke-width="4" stroke-linecap="round"/>
+  <path d="m274 102 14 12-14 12" fill="none" stroke="#1f2522" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M516 114h-42" stroke="#1f2522" stroke-width="4" stroke-linecap="round"/>
+  <path d="m486 102-14 12 14 12" fill="none" stroke="#1f2522" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="212" y="252" width="336" height="106" rx="8" fill="#2f6f4e" stroke="#1f2522" stroke-width="4"/>
+  <text x="380" y="300" text-anchor="middle" font-family="Arial, sans-serif" font-size="30" font-weight="700" fill="#ffffff">Critical Section</text>
+  <text x="380" y="333" text-anchor="middle" font-family="Arial, sans-serif" font-size="18" fill="#eaf0ef">同一時間最多一個 process</text>
+  <path d="M148 170c0 65 44 99 94 118" fill="none" stroke="#2a5f8f" stroke-width="5" stroke-linecap="round"/>
+  <path d="m227 293 22-3-15-17" fill="none" stroke="#2a5f8f" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M612 170c0 65-44 99-94 118" fill="none" stroke="#ba4a3b" stroke-width="5" stroke-linecap="round"/>
+  <path d="m533 273-15 17 22 3" fill="none" stroke="#ba4a3b" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="60" y="344" width="146" height="44" rx="22" fill="#d7e7f7" stroke="#1f2522" stroke-width="3"/>
+  <text x="133" y="372" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#1f2522">等待條件</text>
+  <rect x="554" y="344" width="146" height="44" rx="22" fill="#efd5cf" stroke="#1f2522" stroke-width="3"/>
+  <text x="627" y="372" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#1f2522">busy wait</text>
+</svg>

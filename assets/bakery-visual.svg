@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 430" role="img" aria-labelledby="title desc">
+  <title id="title">Bakery algorithm ticket ordering diagram</title>
+  <desc id="desc">Three processes take ticket numbers and enter the critical section by the smallest ticket pair.</desc>
+  <rect width="760" height="430" fill="#eaf0ef"/>
+  <path d="M0 70h760M0 140h760M0 210h760M0 280h760M0 350h760M95 0v430M190 0v430M285 0v430M380 0v430M475 0v430M570 0v430M665 0v430" stroke="#d2ddd8" stroke-width="2"/>
+  <rect x="272" y="38" width="216" height="84" rx="8" fill="#f2c14e" stroke="#1f2522" stroke-width="4"/>
+  <text x="380" y="74" text-anchor="middle" font-family="Arial, sans-serif" font-size="24" font-weight="700" fill="#1f2522">Ticket Counter</text>
+  <text x="380" y="102" text-anchor="middle" font-family="Arial, sans-serif" font-size="17" fill="#1f2522">max(number) + 1</text>
+  <rect x="54" y="160" width="160" height="90" rx="8" fill="#ffffff" stroke="#1f2522" stroke-width="4"/>
+  <rect x="300" y="160" width="160" height="90" rx="8" fill="#ffffff" stroke="#1f2522" stroke-width="4"/>
+  <rect x="546" y="160" width="160" height="90" rx="8" fill="#ffffff" stroke="#1f2522" stroke-width="4"/>
+  <text x="134" y="198" text-anchor="middle" font-family="Arial, sans-serif" font-size="26" font-weight="700" fill="#1f2522">P0</text>
+  <text x="380" y="198" text-anchor="middle" font-family="Arial, sans-serif" font-size="26" font-weight="700" fill="#1f2522">P1</text>
+  <text x="626" y="198" text-anchor="middle" font-family="Arial, sans-serif" font-size="26" font-weight="700" fill="#1f2522">P2</text>
+  <text x="134" y="228" text-anchor="middle" font-family="Arial, sans-serif" font-size="18" fill="#63706a">number = 1</text>
+  <text x="380" y="228" text-anchor="middle" font-family="Arial, sans-serif" font-size="18" fill="#63706a">number = 2</text>
+  <text x="626" y="228" text-anchor="middle" font-family="Arial, sans-serif" font-size="18" fill="#63706a">number = 3</text>
+  <path d="M134 160c30-56 84-78 160-80" fill="none" stroke="#2a5f8f" stroke-width="5" stroke-linecap="round"/>
+  <path d="m280 68 18 12-17 13" fill="none" stroke="#2a5f8f" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M380 160V124" stroke="#2f6f4e" stroke-width="5" stroke-linecap="round"/>
+  <path d="m368 137 12-14 12 14" fill="none" stroke="#2f6f4e" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M626 160c-30-56-84-78-160-80" fill="none" stroke="#ba4a3b" stroke-width="5" stroke-linecap="round"/>
+  <path d="m479 93-17-13 18-12" fill="none" stroke="#ba4a3b" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="204" y="316" width="352" height="78" rx="8" fill="#2f6f4e" stroke="#1f2522" stroke-width="4"/>
+  <text x="380" y="350" text-anchor="middle" font-family="Arial, sans-serif" font-size="28" font-weight="700" fill="#ffffff">Critical Section</text>
+  <text x="380" y="376" text-anchor="middle" font-family="Arial, sans-serif" font-size="17" fill="#eaf0ef">smallest (number, process id) enters first</text>
+  <path d="M134 250c28 42 58 62 105 75" fill="none" stroke="#2a5f8f" stroke-width="5" stroke-linecap="round"/>
+  <path d="m226 305 16 20-26 4" fill="none" stroke="#2a5f8f" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M380 250v64" stroke="#2f6f4e" stroke-width="5" stroke-linecap="round"/>
+  <path d="m368 300 12 16 12-16" fill="none" stroke="#2f6f4e" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M626 250c-28 42-58 62-105 75" fill="none" stroke="#ba4a3b" stroke-width="5" stroke-linecap="round"/>
+  <path d="m544 329-26-4 16-20" fill="none" stroke="#ba4a3b" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="70" y="340" width="112" height="42" rx="21" fill="#d7e7f7" stroke="#1f2522" stroke-width="3"/>
+  <text x="126" y="367" text-anchor="middle" font-family="Arial, sans-serif" font-size="15" font-weight="700" fill="#1f2522">(1, P0)</text>
+  <rect x="576" y="340" width="112" height="42" rx="21" fill="#efd5cf" stroke="#1f2522" stroke-width="3"/>
+  <text x="632" y="367" text-anchor="middle" font-family="Arial, sans-serif" font-size="15" font-weight="700" fill="#1f2522">(3, P2)</text>
+</svg>

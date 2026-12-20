@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 430" role="img" aria-labelledby="title desc">
+  <title id="title">Critical section process flow diagram</title>
+  <desc id="desc">A process moves from entry section to critical section, exit section, and remainder section while the three requirements protect shared data.</desc>
+  <rect width="760" height="430" fill="#eaf0ef"/>
+  <path d="M0 70h760M0 140h760M0 210h760M0 280h760M0 350h760M95 0v430M190 0v430M285 0v430M380 0v430M475 0v430M570 0v430M665 0v430" stroke="#d2ddd8" stroke-width="2"/>
+  <rect x="42" y="92" width="144" height="82" rx="8" fill="#ffffff" stroke="#1f2522" stroke-width="4"/>
+  <text x="114" y="126" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" font-weight="700" fill="#1f2522">Entry</text>
+  <text x="114" y="153" text-anchor="middle" font-family="Arial, sans-serif" font-size="15" fill="#63706a">ask to enter</text>
+  <rect x="238" y="82" width="184" height="102" rx="8" fill="#2f6f4e" stroke="#1f2522" stroke-width="4"/>
+  <text x="330" y="123" text-anchor="middle" font-family="Arial, sans-serif" font-size="23" font-weight="700" fill="#ffffff">Critical</text>
+  <text x="330" y="151" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" fill="#eaf0ef">shared data</text>
+  <rect x="474" y="92" width="144" height="82" rx="8" fill="#ffffff" stroke="#1f2522" stroke-width="4"/>
+  <text x="546" y="126" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" font-weight="700" fill="#1f2522">Exit</text>
+  <text x="546" y="153" text-anchor="middle" font-family="Arial, sans-serif" font-size="15" fill="#63706a">release</text>
+  <rect x="284" y="258" width="192" height="82" rx="8" fill="#f2c14e" stroke="#1f2522" stroke-width="4"/>
+  <text x="380" y="291" text-anchor="middle" font-family="Arial, sans-serif" font-size="21" font-weight="700" fill="#1f2522">Remainder</text>
+  <text x="380" y="318" text-anchor="middle" font-family="Arial, sans-serif" font-size="15" fill="#1f2522">other work</text>
+  <path d="M186 133h49" stroke="#1f2522" stroke-width="5" stroke-linecap="round"/>
+  <path d="m222 119 16 14-16 14" fill="none" stroke="#1f2522" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M422 133h49" stroke="#1f2522" stroke-width="5" stroke-linecap="round"/>
+  <path d="m458 119 16 14-16 14" fill="none" stroke="#1f2522" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M546 174c-4 76-32 109-72 124" fill="none" stroke="#1f2522" stroke-width="5" stroke-linecap="round"/>
+  <path d="m496 304-24-5 14-20" fill="none" stroke="#1f2522" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M284 300c-110-9-170-45-170-124" fill="none" stroke="#1f2522" stroke-width="5" stroke-linecap="round"/>
+  <path d="m101 194 13-20 15 19" fill="none" stroke="#1f2522" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="52" y="370" width="190" height="42" rx="21" fill="#d7e7f7" stroke="#1f2522" stroke-width="3"/>
+  <text x="147" y="397" text-anchor="middle" font-family="Arial, sans-serif" font-size="15" font-weight="700" fill="#1f2522">Mutual Exclusion</text>
+  <rect x="286" y="370" width="156" height="42" rx="21" fill="#ffffff" stroke="#1f2522" stroke-width="3"/>
+  <text x="364" y="397" text-anchor="middle" font-family="Arial, sans-serif" font-size="15" font-weight="700" fill="#1f2522">Progress</text>
+  <rect x="486" y="370" width="204" height="42" rx="21" fill="#efd5cf" stroke="#1f2522" stroke-width="3"/>
+  <text x="588" y="397" text-anchor="middle" font-family="Arial, sans-serif" font-size="15" font-weight="700" fill="#1f2522">Bounded Waiting</text>
+</svg>

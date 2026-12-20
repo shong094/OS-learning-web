@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 430" role="img" aria-labelledby="title desc">
+  <title id="title">Semaphore with busy waiting diagram</title>
+  <desc id="desc">Processes repeatedly check a semaphore counter at a counter desk while one process is in the critical section.</desc>
+  <rect width="760" height="430" fill="#eaf0ef"/>
+  <path d="M0 70h760M0 140h760M0 210h760M0 280h760M0 350h760M95 0v430M190 0v430M285 0v430M380 0v430M475 0v430M570 0v430M665 0v430" stroke="#d2ddd8" stroke-width="2"/>
+  <rect x="276" y="38" width="208" height="88" rx="8" fill="#f2c14e" stroke="#1f2522" stroke-width="4"/>
+  <text x="380" y="73" text-anchor="middle" font-family="Arial, sans-serif" font-size="25" font-weight="700" fill="#1f2522">Semaphore S</text>
+  <text x="380" y="102" text-anchor="middle" font-family="Arial, sans-serif" font-size="18" fill="#1f2522">value = 0</text>
+  <rect x="52" y="166" width="150" height="78" rx="8" fill="#ffffff" stroke="#1f2522" stroke-width="4"/>
+  <text x="127" y="199" text-anchor="middle" font-family="Arial, sans-serif" font-size="24" font-weight="700" fill="#1f2522">P0</text>
+  <text x="127" y="226" text-anchor="middle" font-family="Arial, sans-serif" font-size="15" fill="#63706a">inside</text>
+  <rect x="305" y="166" width="150" height="78" rx="8" fill="#ffffff" stroke="#1f2522" stroke-width="4"/>
+  <text x="380" y="199" text-anchor="middle" font-family="Arial, sans-serif" font-size="24" font-weight="700" fill="#1f2522">P1</text>
+  <text x="380" y="226" text-anchor="middle" font-family="Arial, sans-serif" font-size="15" fill="#63706a">asks again</text>
+  <rect x="558" y="166" width="150" height="78" rx="8" fill="#ffffff" stroke="#1f2522" stroke-width="4"/>
+  <text x="633" y="199" text-anchor="middle" font-family="Arial, sans-serif" font-size="24" font-weight="700" fill="#1f2522">P2</text>
+  <text x="633" y="226" text-anchor="middle" font-family="Arial, sans-serif" font-size="15" fill="#63706a">asks again</text>
+  <rect x="220" y="310" width="320" height="78" rx="8" fill="#2f6f4e" stroke="#1f2522" stroke-width="4"/>
+  <text x="380" y="343" text-anchor="middle" font-family="Arial, sans-serif" font-size="26" font-weight="700" fill="#ffffff">Critical Section</text>
+  <text x="380" y="370" text-anchor="middle" font-family="Arial, sans-serif" font-size="17" fill="#eaf0ef">ticket holder uses shared data</text>
+  <path d="M127 244c20 34 56 56 101 70" fill="none" stroke="#2a5f8f" stroke-width="5" stroke-linecap="round"/>
+  <path d="m214 295 17 20-26 4" fill="none" stroke="#2a5f8f" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M380 166v-38" stroke="#ba4a3b" stroke-width="5" stroke-linecap="round"/>
+  <path d="m368 142 12-15 12 15" fill="none" stroke="#ba4a3b" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M633 166c-34-56-82-72-150-70" fill="none" stroke="#ba4a3b" stroke-width="5" stroke-linecap="round"/>
+  <path d="m498 86-18 10 17 15" fill="none" stroke="#ba4a3b" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M380 244c-18 30-18 48 0 70" fill="none" stroke="#63706a" stroke-width="4" stroke-dasharray="8 8" stroke-linecap="round"/>
+  <path d="M633 244c-48 30-72 48-94 68" fill="none" stroke="#63706a" stroke-width="4" stroke-dasharray="8 8" stroke-linecap="round"/>
+  <rect x="48" y="350" width="150" height="42" rx="21" fill="#d7e7f7" stroke="#1f2522" stroke-width="3"/>
+  <text x="123" y="377" text-anchor="middle" font-family="Arial, sans-serif" font-size="15" font-weight="700" fill="#1f2522">wait(S)</text>
+  <rect x="562" y="350" width="150" height="42" rx="21" fill="#efd5cf" stroke="#1f2522" stroke-width="3"/>
+  <text x="637" y="377" text-anchor="middle" font-family="Arial, sans-serif" font-size="15" font-weight="700" fill="#1f2522">CPU spins</text>
+</svg>

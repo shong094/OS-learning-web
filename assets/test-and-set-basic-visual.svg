@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 430" role="img" aria-labelledby="title desc">
+  <title id="title">Basic TestAndSet spin lock diagram</title>
+  <desc id="desc">Several processes compete for one hardware lock. One enters the critical section while others spin, and no next owner is guaranteed.</desc>
+  <rect width="760" height="430" fill="#eaf0ef"/>
+  <path d="M0 70h760M0 140h760M0 210h760M0 280h760M0 350h760M95 0v430M190 0v430M285 0v430M380 0v430M475 0v430M570 0v430M665 0v430" stroke="#d2ddd8" stroke-width="2"/>
+  <rect x="274" y="42" width="212" height="92" rx="8" fill="#f2c14e" stroke="#1f2522" stroke-width="4"/>
+  <text x="380" y="78" text-anchor="middle" font-family="Arial, sans-serif" font-size="26" font-weight="700" fill="#1f2522">lock</text>
+  <text x="380" y="109" text-anchor="middle" font-family="Arial, sans-serif" font-size="18" fill="#1f2522">TestAndSet(&amp;lock)</text>
+  <rect x="55" y="176" width="132" height="78" rx="8" fill="#ffffff" stroke="#1f2522" stroke-width="4"/>
+  <text x="121" y="209" text-anchor="middle" font-family="Arial, sans-serif" font-size="24" font-weight="700" fill="#1f2522">P0</text>
+  <text x="121" y="236" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" fill="#63706a">touches lock</text>
+  <rect x="314" y="176" width="132" height="78" rx="8" fill="#ffffff" stroke="#1f2522" stroke-width="4"/>
+  <text x="380" y="209" text-anchor="middle" font-family="Arial, sans-serif" font-size="24" font-weight="700" fill="#1f2522">P1</text>
+  <text x="380" y="236" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" fill="#63706a">spins</text>
+  <rect x="573" y="176" width="132" height="78" rx="8" fill="#ffffff" stroke="#1f2522" stroke-width="4"/>
+  <text x="639" y="209" text-anchor="middle" font-family="Arial, sans-serif" font-size="24" font-weight="700" fill="#1f2522">P2</text>
+  <text x="639" y="236" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" fill="#63706a">spins</text>
+  <path d="M183 185c50-54 101-78 161-70" fill="none" stroke="#2a5f8f" stroke-width="5" stroke-linecap="round"/>
+  <path d="m328 102 19 13-19 13" fill="none" stroke="#2a5f8f" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M380 176v-40" stroke="#2f6f4e" stroke-width="5" stroke-linecap="round"/>
+  <path d="m368 149 12-15 12 15" fill="none" stroke="#2f6f4e" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M577 185c-50-54-101-78-161-70" fill="none" stroke="#ba4a3b" stroke-width="5" stroke-linecap="round"/>
+  <path d="m432 128-19-13 19-13" fill="none" stroke="#ba4a3b" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="220" y="308" width="320" height="78" rx="8" fill="#2f6f4e" stroke="#1f2522" stroke-width="4"/>
+  <text x="380" y="341" text-anchor="middle" font-family="Arial, sans-serif" font-size="27" font-weight="700" fill="#ffffff">Critical Section</text>
+  <text x="380" y="368" text-anchor="middle" font-family="Arial, sans-serif" font-size="17" fill="#eaf0ef">winner enters, others keep spinning</text>
+  <path d="M121 254c23 34 64 58 112 72" fill="none" stroke="#2a5f8f" stroke-width="5" stroke-linecap="round"/>
+  <path d="m219 307 17 20-26 4" fill="none" stroke="#2a5f8f" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M380 254v50" stroke="#63706a" stroke-width="4" stroke-dasharray="8 8" stroke-linecap="round"/>
+  <path d="M639 254c-16 30-43 46-80 49" stroke="#63706a" stroke-width="4" stroke-dasharray="8 8" stroke-linecap="round"/>
+  <rect x="44" y="340" width="130" height="42" rx="21" fill="#d7e7f7" stroke="#1f2522" stroke-width="3"/>
+  <text x="109" y="367" text-anchor="middle" font-family="Arial, sans-serif" font-size="15" font-weight="700" fill="#1f2522">atomic</text>
+  <rect x="586" y="340" width="130" height="42" rx="21" fill="#efd5cf" stroke="#1f2522" stroke-width="3"/>
+  <text x="651" y="367" text-anchor="middle" font-family="Arial, sans-serif" font-size="15" font-weight="700" fill="#1f2522">not fair</text>
+</svg>
