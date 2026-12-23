@@ -1250,6 +1250,171 @@ do {
             answer: "等待者會睡眠並交出 CPU，不會一直空轉檢查條件，因此較不浪費 CPU。"
           }
         ]
+      },
+      {
+        id: "monitor",
+        order: 100,
+        status: "已加入",
+        title: "Monitor：觀念與 Semaphore 實作",
+        shortTitle: "Monitor",
+        category: "Monitor",
+        summary:
+          "Monitor 把共享資料和操作它的函式包在一起，保證同一時間只有一個 process 在裡面執行；底層可以用 mutex、next、x_sem 三個 semaphore 做出來。",
+        estimatedMinutes: 30,
+        tags: ["Monitor", "Condition Variable", "Signal and Wait"],
+        objectives: [
+          "理解 monitor 如何自動提供 mutual exclusion",
+          "理解 condition variable 的 x.wait() 與 x.signal() 在做什麼",
+          "能說明 mutex、next、x_sem 三個 semaphore 各自讓誰睡在哪裡",
+          "能逐行追蹤 P、Q 之間的使用權如何轉移"
+        ],
+        sections: [
+          {
+            heading: "Monitor 是什麼",
+            body:
+              "用 semaphore 時，每個人都要自己寫對 wait(mutex) 和 signal(mutex)，漏寫或順序寫反就會出錯。Monitor 把共享資料和操作它的函式包在一起，並保證同一時間只有一個 process 在裡面執行，互斥不用自己寫。"
+          },
+          {
+            heading: "用診間來想像",
+            body: "把 monitor 想成一間診間，一次只能有一個人在裡面活動。",
+            points: [
+              { term: "門口排隊", text: "Entry queue，等著進入 monitor 的 process。" },
+              { term: "裡面的等候椅", text: "Condition variable x 的 queue，等某個條件成立。" },
+              { term: "x.wait()", text: "坐到等候椅上睡著，並讓出診間；不讓出的話，別人進不來，就沒人能叫醒你。" },
+              { term: "x.signal()", text: "叫醒椅子上的一個人；如果沒有人在等，就什麼都不做。" }
+            ]
+          },
+          {
+            heading: "叫醒別人之後，誰先執行？",
+            body: "Q 在 monitor 裡呼叫 x.signal() 叫醒 P，這時兩個都想執行，但只能有一個。本頁的程式碼採用 signal and wait。",
+            table: {
+              headers: ["做法", "Q（叫醒別人的）", "P（被叫醒的）"],
+              rows: [
+                ["Signal and wait（Hoare）", "暫停，睡在 next", "立刻接著執行"],
+                ["Signal and continue（Mesa）", "繼續執行", "之後重新取得使用權才執行，醒來要再檢查一次條件"]
+              ]
+            }
+          },
+          {
+            heading: "三個 semaphore，三個睡覺的地方",
+            table: {
+              headers: ["Semaphore", "初值", "誰睡在這裡", "搭配的計數"],
+              rows: [
+                ["mutex", "1", "還在門外，想進 monitor 的 process", "無"],
+                ["x_sem", "0", "呼叫 x.wait()，等待條件的 process", "x_count"],
+                ["next", "0", "呼叫 x.signal() 叫醒別人後，自己暫停的 process", "next_count"]
+              ]
+            },
+            note:
+              "x_sem 和 next 初值是 0，所以沒人先 signal 時，一 wait 就會睡著。另外記 count，是因為 semaphore 的操作只有 wait 和 signal，不能直接查詢有沒有人在等。"
+          },
+          {
+            heading: "第 1 步：離開時交出使用權",
+            body:
+              "函式結尾的 if / else 在問：我要離開了，使用權交給誰？next 裡有人就先交給他，因為他事情做到一半；沒有才 signal(mutex) 開門。走 signal(next) 時不會 signal(mutex)，門仍然鎖著，使用權是直接交到對方手上。"
+          },
+          {
+            heading: "第 2 步：看懂 x.wait()",
+            body:
+              "順序是：登記 x_count++、交出使用權、睡在 x_sem、醒來後 x_count--。一定要先交出使用權再睡，否則會帶著鎖睡著，別人進不來，也就沒人能叫醒你。"
+          },
+          {
+            heading: "第 3 步：看懂 x.signal()",
+            body:
+              "有人在等才做事：登記 next_count++、signal(x_sem) 叫醒一個人、自己睡在 next，輪回來後 next_count--。沒人在等時什麼都不做，這和 semaphore 的 signal 不同，不會留下記錄給之後的人用。"
+          },
+          {
+            heading: "第 4 步：跟著模擬走一遍",
+            body:
+              "下方模擬中，P 要等條件 x，Q 會讓條件成立，R 在門外等。請注意從 Q 叫醒 P，到 P 離開、Q 恢復，mutex 一直是 0，所以 R 不可能插隊。",
+            note: "這裡的 mutex 用不會小於 0 的 semaphore 表示；若用 block/wakeup 版本的記法，有人在等時 value 會是負數，但流程相同。"
+          }
+        ],
+        pseudocode: `// 共用變數
+semaphore mutex = 1;   // 診間的門
+semaphore next = 0;    // 叫醒別人後，自己暫停的地方
+int next_count = 0;    // 有幾個人停在 next
+
+// 每個 condition variable x 各有一組
+semaphore x_sem = 0;   // x 的等候椅
+int x_count = 0;       // 有幾個人在等 x
+
+
+// 1. 每個 monitor 函式的外殼
+wait(mutex);           // 進門
+
+  函式本體
+
+if (next_count > 0)
+  signal(next);        // 有人暫停中，讓他先繼續
+else
+  signal(mutex);       // 沒有，才開門讓外面的人進來
+
+
+// 2. x.wait()
+x_count++;             // 登記：我要等 x
+
+if (next_count > 0)    // 交出使用權，和外殼結尾相同
+  signal(next);
+else
+  signal(mutex);
+
+wait(x_sem);           // 睡在等候椅上
+x_count--;             // 被叫醒後，取消登記
+
+
+// 3. x.signal()
+if (x_count > 0) {     // 有人在等才做事
+  next_count++;        // 登記：我要暫停了
+  signal(x_sem);       // 叫醒一個等 x 的人
+  wait(next);          // 自己暫停，讓他先跑
+  next_count--;        // 輪回我了，取消登記
+}`,
+        visual: {
+          src: "assets/monitor-visual.svg",
+          alt: "Monitor 的三個等待位置：門外的 mutex、等待條件的 x_sem，以及叫醒別人後暫停的 next",
+          caption: "實線是去睡覺或進門，虛線是被叫醒後繼續執行。離開的人會先把使用權交給 next，沒人才開放 mutex。"
+        },
+        simulation: {
+          metrics: ["mutex", "x_count", "next_count", "使用權"],
+          processes: ["P", "Q", "R"],
+          states: [
+            { values: ["1", "0", "0", "無"], lanes: ["準備進入", "準備進入", "尚未到達"] },
+            { values: ["0", "0", "0", "P"], lanes: ["wait(mutex) 通過，在 monitor 內執行", "準備進入", "尚未到達"] },
+            { values: ["1", "1", "0", "無"], lanes: ["x.wait()：signal(mutex) 後睡在 x_sem", "準備進入", "尚未到達"] },
+            { values: ["0", "1", "0", "Q"], lanes: ["睡在 x_sem", "wait(mutex) 通過，在 monitor 內執行", "wait(mutex)：在門外等"] },
+            { values: ["0", "1", "1", "Q 交給 P"], lanes: ["被 signal(x_sem) 叫醒", "x.signal()：叫醒 P 後睡在 next", "在門外等"] },
+            { values: ["0", "0", "1", "P"], lanes: ["x_count--，繼續執行", "睡在 next", "在門外等"] },
+            { values: ["0", "0", "1", "P 交給 Q"], lanes: ["離開：next_count > 0，所以 signal(next)", "被 signal(next) 叫醒", "在門外等"] },
+            { values: ["0", "0", "0", "Q"], lanes: ["已離開", "next_count--，繼續執行", "在門外等"] },
+            { values: ["0", "0", "0", "Q 交給 R"], lanes: ["已離開", "離開：沒人在 next，所以 signal(mutex)", "wait(mutex) 通過，進入 monitor"] }
+          ]
+        },
+        review: [
+          "Monitor 保證同一時間只有一個 process 在裡面執行，條件等待則交給 condition variable。",
+          "離開或要等待時都要交出使用權：next 優先，沒人才 signal(mutex)。",
+          "x.wait()：登記、交出使用權、睡在 x_sem、醒來取消登記。",
+          "x.signal()：有人等才叫醒他，然後自己睡在 next；沒人等就沒有任何效果。",
+          "追蹤程式碼時，每一步都問：現在使用權在誰手上？"
+        ],
+        quiz: [
+          {
+            question: "x.wait() 為什麼要先交出使用權，才執行 wait(x_sem)？",
+            answer: "如果先睡著，使用權還在自己手上，其他 process 進不了 monitor，就沒有人能呼叫 x.signal() 叫醒它，會形成死結。"
+          },
+          {
+            question: "semaphore next 是給誰用的？",
+            answer: "給呼叫 x.signal() 的 process。它叫醒別人後要讓對方先執行，所以自己暫停在 next。"
+          },
+          {
+            question: "離開 monitor 時執行 signal(next)，為什麼不用再 signal(mutex)？",
+            answer: "因為使用權直接交給停在 next 的 process，monitor 內仍然有人。如果同時 signal(mutex)，門外的人也會進來，就破壞互斥了。"
+          },
+          {
+            question: "沒有人在等 x 時，x.signal() 和 semaphore 的 signal() 有什麼不同？",
+            answer: "x.signal() 什麼都不做，也不會留下記錄；semaphore 的 signal() 會把 value 加 1，之後的 wait() 可以直接通過。"
+          }
+        ]
       }
     ]
   }

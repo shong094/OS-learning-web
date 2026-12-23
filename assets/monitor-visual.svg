@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 430" role="img" aria-labelledby="title desc">
+  <title id="title">Monitor implemented with semaphores diagram</title>
+  <desc id="desc">Processes wait at mutex outside the monitor. Inside, one process is active; x.wait sleeps on x_sem and x.signal sleeps on next.</desc>
+  <rect width="760" height="430" fill="#eaf0ef"/>
+  <path d="M0 70h760M0 140h760M0 210h760M0 280h760M0 350h760M95 0v430M190 0v430M285 0v430M380 0v430M475 0v430M570 0v430M665 0v430" stroke="#d2ddd8" stroke-width="2"/>
+  <g font-family="Arial, sans-serif" text-anchor="middle" fill="#1f2522">
+    <rect x="236" y="24" width="500" height="382" rx="8" fill="#ffffff" stroke="#1f2522" stroke-width="4"/>
+    <text x="486" y="58" font-size="24" font-weight="700">Monitor</text>
+    <rect x="24" y="82" width="144" height="92" rx="8" fill="#d7e7f7" stroke="#1f2522" stroke-width="4"/>
+    <text x="96" y="120" font-size="22" font-weight="700">mutex</text>
+    <text x="96" y="149" font-size="16">門外排隊</text>
+    <rect x="296" y="82" width="380" height="92" rx="8" fill="#f2c14e" stroke="#1f2522" stroke-width="4"/>
+    <text x="486" y="120" font-size="22" font-weight="700">執行中的行程</text>
+    <text x="486" y="149" font-size="16">同一時間最多一個</text>
+    <rect x="264" y="292" width="206" height="88" rx="8" fill="#2f6f4e" stroke="#1f2522" stroke-width="4"/>
+    <text x="367" y="328" font-size="22" font-weight="700" fill="#ffffff">x_sem</text>
+    <text x="367" y="356" font-size="16" fill="#ffffff">等待條件 x</text>
+    <rect x="502" y="292" width="206" height="88" rx="8" fill="#ba4a3b" stroke="#1f2522" stroke-width="4"/>
+    <text x="605" y="328" font-size="22" font-weight="700" fill="#ffffff">next</text>
+    <text x="605" y="356" font-size="16" fill="#ffffff">叫醒別人後暫停</text>
+    <text x="367" y="240" font-size="17" font-weight="700">x.wait()</text>
+    <text x="605" y="240" font-size="17" font-weight="700">x.signal()</text>
+  </g>
+  <g fill="none" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M172 128h116m-14-12 14 12-14 12" stroke="#2a5f8f"/>
+    <path d="M316 180v104m-12-14 12 14 12-14" stroke="#2f6f4e"/>
+    <path d="M418 286V182m-12 14 12-14 12 14" stroke="#2f6f4e" stroke-dasharray="9 8"/>
+    <path d="M548 180v104m-12-14 12 14 12-14" stroke="#ba4a3b"/>
+    <path d="M662 286V182m-12 14 12-14 12 14" stroke="#ba4a3b" stroke-dasharray="9 8"/>
+  </g>
+</svg>
