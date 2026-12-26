@@ -688,6 +688,10 @@ pre code {
   overflow: hidden;
 }
 
+.sim-processes.has-long-names .process-lane {
+  grid-template-columns: 100px 1fr;
+}
+
 .process-lane strong {
   display: grid;
   height: 100%;

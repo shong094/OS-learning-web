@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 430" role="img" aria-labelledby="title desc">
+  <title id="title">Producer-consumer problem solved with semaphores</title>
+  <desc id="desc">Producer waits on empty and signals full. Consumer waits on full and signals empty. The bounded buffer between them is protected by mutex.</desc>
+  <rect width="760" height="430" fill="#eaf0ef"/>
+  <path d="M0 70h760M0 140h760M0 210h760M0 280h760M0 350h760M95 0v430M190 0v430M285 0v430M380 0v430M475 0v430M570 0v430M665 0v430" stroke="#d2ddd8" stroke-width="2"/>
+  <g font-family="Arial, sans-serif" text-anchor="middle" fill="#1f2522">
+    <rect x="20" y="164" width="160" height="96" rx="8" fill="#d7e7f7" stroke="#1f2522" stroke-width="4"/>
+    <text x="100" y="205" font-size="22" font-weight="700">Producer</text>
+    <text x="100" y="234" font-size="16">放入資料</text>
+    <rect x="580" y="164" width="160" height="96" rx="8" fill="#f2c14e" stroke="#1f2522" stroke-width="4"/>
+    <text x="660" y="205" font-size="22" font-weight="700">Consumer</text>
+    <text x="660" y="234" font-size="16">取出資料</text>
+    <rect x="250" y="134" width="260" height="156" rx="8" fill="#ffffff" stroke="#1f2522" stroke-width="4"/>
+    <text x="380" y="164" font-size="18" font-weight="700">buffer（mutex 保護）</text>
+    <g stroke="#1f2522" stroke-width="3">
+      <rect x="276" y="180" width="52" height="60" fill="#8fc3a5"/>
+      <rect x="328" y="180" width="52" height="60" fill="#8fc3a5"/>
+      <rect x="380" y="180" width="52" height="60" fill="#ffffff"/>
+      <rect x="432" y="180" width="52" height="60" fill="#ffffff"/>
+    </g>
+    <text x="302" y="218" font-size="22" font-weight="700">A</text>
+    <text x="354" y="218" font-size="22" font-weight="700">B</text>
+    <text x="380" y="270" font-size="16">一次只能一個人動</text>
+    <rect x="260" y="24" width="240" height="72" rx="8" fill="#2f6f4e" stroke="#1f2522" stroke-width="4"/>
+    <text x="380" y="54" font-size="22" font-weight="700" fill="#ffffff">full = 2</text>
+    <text x="380" y="80" font-size="16" fill="#ffffff">有幾格資料</text>
+    <rect x="260" y="334" width="240" height="72" rx="8" fill="#ba4a3b" stroke="#1f2522" stroke-width="4"/>
+    <text x="380" y="364" font-size="22" font-weight="700" fill="#ffffff">empty = 2</text>
+    <text x="380" y="390" font-size="16" fill="#ffffff">有幾個空格</text>
+    <text x="130" y="40" font-size="17" font-weight="700">signal(full)</text>
+    <text x="630" y="40" font-size="17" font-weight="700">wait(full)</text>
+    <text x="130" y="400" font-size="17" font-weight="700">wait(empty)</text>
+    <text x="630" y="400" font-size="17" font-weight="700">signal(empty)</text>
+  </g>
+  <g fill="none" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M186 212h56m-14-12 14 12-14 12" stroke="#1f2522"/>
+    <path d="M516 212h56m-14-12 14 12-14 12" stroke="#1f2522"/>
+    <path d="M100 158V60h152m-14-12 14 12-14 12" stroke="#2f6f4e"/>
+    <path d="M660 158V60H508m14-12-14 12 14 12" stroke="#2f6f4e" stroke-dasharray="9 8"/>
+    <path d="M660 266v104H508m14-12-14 12 14 12" stroke="#ba4a3b"/>
+    <path d="M100 266v104h152m-14-12 14 12-14 12" stroke="#ba4a3b" stroke-dasharray="9 8"/>
+  </g>
+</svg>

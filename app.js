@@ -372,7 +372,7 @@
                   </div>
                 </div>
                 <div class="sim-state" data-sim-state></div>
-                <div class="sim-processes">
+                <div class="sim-processes ${topic.simulation.processes.some((name) => name.length > 4) ? "has-long-names" : ""}">
                   ${topic.simulation.processes
                     .map(
                       (process, index) => `
