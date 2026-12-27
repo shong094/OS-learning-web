@@ -955,6 +955,36 @@ do {
         },
         sections: [
           {
+            heading: "先把 semaphore 想成裝通行證的盒子",
+            body: "Semaphore 的核心是一個計數器，就像盒子裡剩下幾張通行證。",
+            points: [
+              { term: "S.value", text: "盒子裡現在有幾張通行證。" },
+              { term: "wait(S)", text: "從盒子拿一張。有就拿了繼續走，沒有就要等，所以呼叫 wait 不一定會等待。" },
+              { term: "signal(S)", text: "放一張通行證進盒子。" },
+              { term: "等待的人", text: "他們是在盒子旁邊等通行證。Semaphore 是盒子和通行證數量，不等於那條等待隊伍。" }
+            ]
+          },
+          {
+            heading: "放通行證的人，不必是拿的人",
+            body:
+              "盒子不認人。假設盒子一開始是空的（S = 0），A 執行 wait(S)，B 做完工作後執行 signal(S)，就能保證 B 的工作先於 A 的下一步。",
+            points: [
+              { term: "A 先到", text: "盒子是空的，A 要等 B 放進通行證才繼續。" },
+              { term: "B 先做完", text: "通行證已經在盒子裡，A 來了直接拿走，不用等。" }
+            ]
+          },
+          {
+            heading: "初值：一開始盒子裡放幾張",
+            table: {
+              headers: ["初值", "盒子的樣子", "效果"],
+              rows: [
+                ["1", "只有一張", "一次只有一人能通過，用完放回，下一個才能拿（互斥）"],
+                ["N，例如 3", "有三張", "最多三人同時通過，例如 3 台印表機"],
+                ["0", "空的", "來拿的人要等別人放一張進來（等通知）"]
+              ]
+            }
+          },
+          {
             heading: "Binary 與 Counting Semaphore 比較",
             table: {
               headers: ["比較", "Binary Semaphore", "Counting Semaphore"],
@@ -1014,14 +1044,31 @@ Semaphore printer = 3;
 
 wait(printer);    // process: 我領一張印表機票，票數 -1
 use one printer
-signal(printer);  // process: 我還票，票數 +1`
+signal(printer);  // process: 我還票，票數 +1
+
+
+// 初值 0: 盒子一開始是空的，用來等通知
+Semaphore S = 0;
+
+// A
+wait(S);          // 等 B 放進通行證
+繼續下一步
+
+// B
+做完工作
+signal(S);        // 放一張進盒子，告訴 A 可以繼續了`
         ,
         review: [
+          "Semaphore 像裝通行證的盒子：value 是張數，wait 拿一張，signal 放一張。",
           "Binary semaphore 適合表達「同時最多一個」的互斥問題。",
           "Counting semaphore 適合表達「同時最多 N 個」的資源數量問題。",
           "Binary / Counting 跟 Busy / Non-busy waiting 是兩個不同維度。"
         ],
         quiz: [
+          {
+            question: "S 的初值是 0，如果 B 先 signal(S)，A 之後才 wait(S)，A 會等待嗎？",
+            answer: "不會。B 已經放了一張通行證進盒子，S.value 是 1，A 直接拿走就能繼續。"
+          },
           {
             question: "如果有 5 個相同資源，應該用 binary semaphore 還是 counting semaphore？",
             answer: "Counting semaphore，因為 S.value 可以設成 5，代表目前可用的資源數量。"
@@ -1069,6 +1116,19 @@ signal(printer);  // process: 我還票，票數 +1`
             heading: "問題",
             body:
               "這個版本的 wait() 很簡單，但等待時 process 還是持續使用 CPU。若等待時間很長，CPU 會被浪費在反覆檢查條件，而不是拿去做其他工作。"
+          },
+          {
+            heading: "用通行證盒子來看",
+            table: {
+              headers: ["程式碼", "對應的動作"],
+              rows: [
+                ["while (S &lt;= 0)", "盒子是空的，站在盒子前一直打開來看：有了沒？"],
+                ["S--", "看到有通行證，拿走一張"],
+                ["S++", "放一張進盒子，但不通知任何人"]
+              ]
+            },
+            note:
+              "看到有通行證和拿走它必須不可分割，否則兩個人可能同時看到最後一張，都以為自己拿到了。盒子有通行證時也是誰先搶到就是誰的，不保證順序。"
           }
         ],
         pseudocode: `// shared semaphore
@@ -1172,6 +1232,22 @@ do {
             heading: "value 為負數的意思",
             body:
               "在這個版本中，S.value 可能是負數。負數的大小可以理解成有多少 process 正在等待。例如 S.value = -2，代表有兩個 process 被 block 在 semaphore queue 裡。"
+          },
+          {
+            heading: "用通行證盒子比較兩種等法",
+            body: "兩個版本的盒子和通行證都一樣，差別只在盒子空的時候，人怎麼等。",
+            table: {
+              headers: ["比較", "Busy waiting", "Block / wakeup"],
+              rows: [
+                ["盒子空的時候", "站在盒子前，一直打開來看", "登記名字，去旁邊睡覺"],
+                ["signal(S)", "只放一張進盒子，不通知任何人", "放一張；有人在睡就叫醒一位"],
+                ["怎麼知道有通行證", "自己看到的", "被叫醒"],
+                ["等待時的 CPU", "一直被占用", "讓給別人用"],
+                ["誰先拿到", "誰先搶到就是誰的，不保證順序", "由 waiting queue 決定，例如先到先拿"]
+              ]
+            },
+            note:
+              "盒子裡不會有負的通行證，所以 S.value 是負數時，要讀成：盒子是空的，而且有幾個人在等。"
           }
         ],
         pseudocode: `typedef struct {
