@@ -1744,6 +1744,174 @@ while (true) {
               "Consumer 1 被叫醒後、重新進入前，Consumer 2 可能先把唯一的資料拿走。Consumer 1 若不重新檢查 numItems，就會從空的 buffer 取資料。"
           }
         ]
+      },
+      {
+        id: "readers-writers-readers-first",
+        order: 130,
+        status: "已加入",
+        title: "Readers-Writers Problem：Readers First（Semaphore）",
+        shortTitle: "Readers-Writers（Readers First）",
+        category: "經典同步問題",
+        summary:
+          "多個 reader 可以同時讀，writer 必須獨占。用 readcount 記錄正在讀的人數，由第一個 reader 擋住 writer，最後一個 reader 放行；代價是 writer 可能 starvation。",
+        estimatedMinutes: 25,
+        tags: ["Readers-Writers", "Readers First", "Semaphore", "Starvation"],
+        objectives: [
+          "說出 reader 與 writer 之間哪些組合可以同時進行",
+          "說明 wrt、mutex、readcount 各自的初值與用途",
+          "理解為什麼只有第一個和最後一個 reader 要處理 wrt",
+          "能解釋 Readers First 為什麼會讓 writer starvation"
+        ],
+        sections: [
+          {
+            heading: "問題是什麼",
+            body:
+              "多個 process 共用一份資料。Reader 只讀不改，writer 會修改。只讀不會互相影響，所以可以一起讀；只要有人在寫，其他人都不能碰。",
+            table: {
+              headers: ["同時進行", "可以嗎", "原因"],
+              rows: [
+                ["Reader + Reader", "可以", "大家都沒有修改資料"],
+                ["Reader + Writer", "不行", "可能讀到改一半的資料"],
+                ["Writer + Writer", "不行", "修改可能互相覆蓋"]
+              ]
+            },
+            note: "如果只用一個 mutex 把讀和寫都鎖起來，結果也正確，但 reader 就不能一起讀，白白浪費時間。"
+          },
+          {
+            heading: "Readers First 是什麼意思",
+            body:
+              "只要已經有 reader 在讀，後來的 reader 就能直接加入，不管有沒有 writer 正在等。Writer 要等到所有 reader 都離開才能寫。它不代表 reader 可以打斷正在寫的 writer。"
+          },
+          {
+            heading: "三個共用變數",
+            table: {
+              headers: ["變數", "初值", "用途", "誰會用到"],
+              rows: [
+                ["wrt（semaphore）", "1", "資料的使用權：一個 writer，或一整群 reader", "Writer、第一個與最後一個 reader"],
+                ["readcount（int）", "0", "目前登記要讀的 reader 人數", "所有 reader"],
+                ["mutex（semaphore）", "1", "保護 readcount", "所有 reader"]
+              ]
+            },
+            note: "課本的名稱可能不同，例如 wrt 也常寫成 rw_mutex 或 db。"
+          },
+          {
+            heading: "用閱覽室的燈來想像",
+            body: "閱覽室開著燈，writer 就不能進去。",
+            points: [
+              { term: "第一個 reader", text: "進門時開燈，也就是 wait(wrt)，擋住 writer。" },
+              { term: "中間的 reader", text: "燈已經亮了，直接進出，只要更新人數。" },
+              { term: "最後一個 reader", text: "離開時關燈，也就是 signal(wrt)，讓 writer 可以進去。" }
+            ],
+            note: "所以 wrt 是整群 reader 共用的：拿的人是第一個 reader，還的人是最後一個，兩者不一定是同一個 process。"
+          },
+          {
+            heading: "mutex 保護的是 readcount，不是資料",
+            body:
+              "改人數和判斷「我是不是第一個」必須一次做完。如果沒有 mutex，兩個 reader 可能同時加 1，結果都看到 readcount 是 2，沒有人執行 wait(wrt)，writer 就可能在有人讀的時候進來。",
+            note: "讀資料時已經 signal(mutex)，所以大家才能一起讀。如果握著 mutex 讀，一次就只剩一個 reader。"
+          },
+          {
+            heading: "Writer 正在寫時，reader 等在哪裡",
+            body: "都進不去，但等的地方不同。",
+            points: [
+              { term: "第一個 reader", text: "睡在 wrt，而且手上還握著 mutex。" },
+              { term: "後面的 reader", text: "睡在 mutex，因為第一個 reader 還沒放開。" }
+            ],
+            note:
+              "握著 mutex 睡著，為什麼不會 deadlock？因為 writer 完全不用 mutex，寫完就能 signal(wrt) 叫醒第一個 reader。這和 producer-consumer 不同，那裡負責叫醒的人也需要 mutex。"
+          },
+          {
+            heading: "缺點：writer 可能 starvation",
+            body:
+              "只有 readcount 變成 0，writer 才有機會。如果一直有新的 reader 在前一個離開之前加入，readcount 就永遠不會是 0，writer 會無限期等下去。這是 starvation，不是 deadlock，因為 reader 仍然持續在執行。"
+          }
+        ],
+        pseudocode: `// 共用變數
+semaphore wrt = 1;     // 資料的使用權
+semaphore mutex = 1;   // 保護 readcount
+int readcount = 0;     // 目前有幾個 reader
+
+
+// Writer
+do {
+  wait(wrt);           // 要獨占，有人在讀或寫就睡
+
+  寫入資料
+
+  signal(wrt);
+} while (true);
+
+
+// Reader
+do {
+  // 1. 進門登記
+  wait(mutex);
+  readcount++;
+  if (readcount == 1)  // 我是第一個，負責擋住 writer
+    wait(wrt);
+  signal(mutex);
+
+  讀取資料             // 沒有握著 mutex，大家可以一起讀
+
+  // 2. 離開登記
+  wait(mutex);
+  readcount--;
+  if (readcount == 0)  // 我是最後一個，負責放行 writer
+    signal(wrt);
+  signal(mutex);
+} while (true);`,
+        visual: {
+          src: "assets/readers-writers-visual.svg",
+          alt: "多個 reader 一起讀取共用資料，wrt 由整群 reader 共用；writer 在 wait(wrt) 等待，直到最後一個 reader 離開",
+          caption: "wrt 不是在一個 process 手上，而是「一整群 reader」或「一個 writer」二選一。"
+        },
+        simulation: {
+          metrics: ["wrt", "mutex", "readcount", "正在使用資料"],
+          processes: ["R1", "R2", "R3", "W"],
+          states: [
+            { values: ["1", "1", "0", "無"], lanes: ["準備讀", "尚未到達", "尚未到達", "尚未到達"] },
+            { values: ["0", "0", "1", "無"], lanes: ["readcount 變成 1，是第一個：wait(wrt) 通過", "尚未到達", "尚未到達", "尚未到達"] },
+            { values: ["0", "1", "1", "R1"], lanes: ["signal(mutex)，開始讀", "尚未到達", "尚未到達", "尚未到達"] },
+            { values: ["0", "1", "1", "R1"], lanes: ["讀取中", "尚未到達", "尚未到達", "wait(wrt)：有人在讀，睡著"] },
+            { values: ["0", "1", "2", "R1、R2"], lanes: ["讀取中", "readcount 變成 2，不是第一個，直接加入", "尚未到達", "比 R2 早到，仍睡在 wrt"] },
+            { values: ["0", "1", "1", "R2"], lanes: ["離開：readcount 變成 1，不是最後一個", "讀取中", "尚未到達", "睡在 wrt"] },
+            { values: ["0", "1", "2", "R2、R3"], lanes: ["已離開", "讀取中", "readcount 變成 2，直接加入", "又被插隊，仍睡在 wrt"] },
+            { values: ["0", "1", "1", "R3"], lanes: ["已離開", "離開：readcount 變成 1", "讀取中", "睡在 wrt"] },
+            { values: ["0", "1", "0", "W"], lanes: ["已離開", "已離開", "readcount 變成 0，是最後一個：signal(wrt) 後離開", "被叫醒，wrt 直接給它，開始寫"] },
+            { values: ["0", "0", "1", "W"], lanes: ["又想讀：是第一個，wait(wrt) 睡著，還握著 mutex", "已離開", "已離開", "寫入中"] },
+            { values: ["0", "0", "1", "W"], lanes: ["睡在 wrt", "又想讀：wait(mutex) 睡著", "已離開", "寫入中"] },
+            { values: ["0", "0", "1", "無"], lanes: ["被叫醒，wrt 直接給它", "睡在 mutex", "已離開", "寫完，signal(wrt)"] },
+            { values: ["0", "1", "2", "R1、R2"], lanes: ["signal(mutex) 叫醒 R2，開始讀", "readcount 變成 2，一起讀", "已離開", "已離開"] }
+          ]
+        },
+        review: [
+          "Reader 可以一起讀；只要牽涉 writer，就必須獨占。",
+          "wrt = 1 管資料的使用權，mutex = 1 保護 readcount，readcount = 0 記人數。",
+          "第一個 reader 執行 wait(wrt)，最後一個 reader 執行 signal(wrt)，中間的都不碰 wrt。",
+          "Readers First 的代價是 writer 可能 starvation。"
+        ],
+        quiz: [
+          {
+            question: "為什麼只有 readcount == 1 時才執行 wait(wrt)？",
+            answer: "第一個 reader 已經替整群人拿到使用權。如果每個 reader 都執行 wait(wrt)，第二個就會睡著，無法一起讀。"
+          },
+          {
+            question: "Writer 正在寫，這時來了 5 個 reader，它們各等在哪裡？",
+            answer: "1 個睡在 wrt，其他 4 個睡在 mutex。"
+          },
+          {
+            question: "R1 正在讀，W 在等，這時 R2 來了，誰先使用資料？",
+            answer: "R2 可以直接加入一起讀。W 雖然比較早到，仍要等所有 reader 離開。"
+          },
+          {
+            question: "第一個 reader 握著 mutex 睡在 wrt，為什麼不會 deadlock？",
+            answer: "Writer 不需要 mutex，寫完就會 signal(wrt) 叫醒它，之後它會 signal(mutex) 讓其他 reader 繼續。"
+          },
+          {
+            question: "這個版本中，writer 的問題是 deadlock 還是 starvation？",
+            answer: "Starvation。Reader 仍然持續在執行，只是 writer 可能一直輪不到。"
+          }
+        ]
       }
     ]
   }
