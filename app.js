@@ -3,6 +3,8 @@
   const app = document.querySelector("#app");
   const homeTemplate = document.querySelector("#home-template");
   const topicTemplate = document.querySelector("#topic-template");
+  const stackedLayout = window.matchMedia("(max-width: 860px)");
+  const openSidebarUnits = new Set();
 
   function getUnits() {
     const savedOrder = readSavedOrder();
@@ -196,23 +198,10 @@
     const topics = getTopicsWithUnits();
     const topic = topics.find((entry) => entry.id === topicId) || topics[0];
     const codeAndSim = renderCodeAndSim(topic);
+    const sidebarScrollTop = document.querySelector("#sidebar-topics")?.scrollTop || 0;
     app.replaceChildren(topicTemplate.content.cloneNode(true));
 
-    const sidebar = document.querySelector("#sidebar-topics");
-    getUnits().forEach((unit, unitIndex) => {
-      const unitLabel = document.createElement("div");
-      unitLabel.className = "sidebar-unit-label";
-      unitLabel.textContent = `${unitIndex + 1}. ${unit.title}`;
-      sidebar.appendChild(unitLabel);
-
-      unit.topics.forEach((entry, topicIndex) => {
-        const link = document.createElement("a");
-        link.href = `#topic/${entry.id}`;
-        link.className = entry.id === topic.id ? "active" : "";
-        link.textContent = `${unitIndex + 1}.${topicIndex + 1} ${entry.shortTitle}`;
-        sidebar.appendChild(link);
-      });
-    });
+    renderSidebar(topic, sidebarScrollTop);
 
     document.querySelector("#topic-content").innerHTML = `
       <div class="topic-header">
@@ -280,6 +269,65 @@
 
     if (topic.simulation) {
       setupSimulation(topic.simulation);
+    }
+  }
+
+  function renderSidebar(topic, previousScrollTop) {
+    const sidebar = document.querySelector("#sidebar-topics");
+
+    // 手機版側欄疊在內容上方，預設全部收合，避免把課文擠到下面。
+    if (stackedLayout.matches) {
+      openSidebarUnits.clear();
+    } else {
+      openSidebarUnits.add(topic.unit.id);
+    }
+
+    getUnits().forEach((unit, unitIndex) => {
+      const group = document.createElement("details");
+      group.className = "sidebar-unit";
+      group.classList.toggle("is-current", unit.id === topic.unit.id);
+      group.open = openSidebarUnits.has(unit.id);
+      group.innerHTML = `
+        <summary>
+          <span>${unitIndex + 1}. ${unit.title}</span>
+          <span class="sidebar-unit-count" aria-label="${unit.topics.length} 個主題">${unit.topics.length}</span>
+        </summary>
+        <div class="sidebar-unit-topics"></div>
+      `;
+      group.addEventListener("toggle", () => {
+        if (!group.isConnected) return;
+        if (group.open) {
+          openSidebarUnits.add(unit.id);
+        } else {
+          openSidebarUnits.delete(unit.id);
+        }
+      });
+
+      const list = group.querySelector(".sidebar-unit-topics");
+      if (!unit.topics.length) {
+        list.innerHTML = '<p class="sidebar-empty">尚無主題</p>';
+      }
+      unit.topics.forEach((entry, topicIndex) => {
+        const link = document.createElement("a");
+        link.href = `#topic/${entry.id}`;
+        link.textContent = `${unitIndex + 1}.${topicIndex + 1} ${entry.shortTitle}`;
+        if (entry.id === topic.id) {
+          link.className = "active";
+          link.setAttribute("aria-current", "page");
+        }
+        list.appendChild(link);
+      });
+      sidebar.appendChild(group);
+    });
+
+    // 換主題時保留側欄捲動位置，並確保目前主題看得到（只捲側欄，不動頁面）。
+    sidebar.scrollTop = previousScrollTop;
+    const activeLink = sidebar.querySelector("a.active");
+    if (!activeLink || stackedLayout.matches) return;
+    const box = sidebar.getBoundingClientRect();
+    const linkBox = activeLink.getBoundingClientRect();
+    if (linkBox.top < box.top || linkBox.bottom > box.bottom) {
+      sidebar.scrollTop += linkBox.top - box.top - (box.height - linkBox.height) / 2;
     }
   }
 
@@ -372,7 +420,7 @@
                   </div>
                 </div>
                 <div class="sim-state" data-sim-state></div>
-                <div class="sim-processes">
+                <div class="sim-processes ${topic.simulation.processes.some((name) => name.length > 4) ? "has-long-names" : ""}">
                   ${topic.simulation.processes
                     .map(
                       (process, index) => `

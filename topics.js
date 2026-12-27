@@ -322,7 +322,7 @@ window.OS_UNITS = [
     order: 10,
     title: "行程同步",
     shortTitle: "同步",
-    summary: "整理 race condition、critical section、互斥、semaphore、monitor 等同步主題。",
+    summary: "整理 race condition、critical section、互斥、semaphore、monitor 與經典同步問題等主題。",
     topics: [
       {
         id: "race-condition",
@@ -1489,6 +1489,335 @@ if (x_count > 0) {     // 有人在等才做事
           {
             question: "沒有人在等 x 時，x.signal() 和 semaphore 的 signal() 有什麼不同？",
             answer: "x.signal() 什麼都不做，也不會留下記錄；semaphore 的 signal() 會把 value 加 1，之後的 wait() 可以直接通過。"
+          }
+        ]
+      },
+      {
+        id: "producer-consumer-semaphore",
+        order: 110,
+        status: "已加入",
+        title: "Producer-Consumer Problem：Semaphore 解法",
+        shortTitle: "Producer-Consumer（Semaphore）",
+        category: "經典同步問題",
+        summary:
+          "生產者把資料放進有限大小的 buffer，消費者從中取出。用 empty、full 兩個 counting semaphore 控制「滿了等、空了等」，再用 mutex 保護 buffer。",
+        estimatedMinutes: 25,
+        tags: ["Producer-Consumer", "Bounded Buffer", "Semaphore"],
+        objectives: [
+          "說出 producer-consumer problem 要滿足的三個同步條件",
+          "說明 empty、full、mutex 各自的初值與用途",
+          "理解為什麼 wait 和 signal 分別寫在不同的 process 裡",
+          "能解釋兩個 wait 的順序寫反為什麼會 deadlock"
+        ],
+        sections: [
+          {
+            heading: "問題是什麼",
+            body:
+              "Producer 產生資料，Consumer 使用資料，兩者透過一個共用的 buffer 交接。Buffer 只有 n 格，所以又叫 bounded-buffer problem。可以想成麵包店的展示架：師傅把麵包放上架，客人從架上拿走。",
+            points: [
+              { term: "架子滿了", text: "Producer 必須等，直到有空格。" },
+              { term: "架子空了", text: "Consumer 必須等，直到有資料。" },
+              { term: "有人正在動架子", text: "其他人必須等，同一時間只能有一個 process 存取 buffer。" }
+            ]
+          },
+          {
+            heading: "三個 semaphore 對應三個條件",
+            table: {
+              headers: ["Semaphore", "初值", "代表什麼", "誰 wait", "誰 signal"],
+              rows: [
+                ["empty", "n", "還有幾個空格", "Producer，放入前", "Consumer，取出後"],
+                ["full", "0", "已有幾格資料", "Consumer，取出前", "Producer，放入後"],
+                ["mutex", "1", "能不能動 buffer", "兩者，動 buffer 前", "兩者，動完 buffer 後"]
+              ]
+            },
+            note:
+              "一開始 buffer 全空，所以 empty = n、full = 0。注意 empty 數的是空格數，不是「buffer 是否為空」。"
+          },
+          {
+            heading: "同一個 semaphore，由對方來 signal",
+            body:
+              "mutex 是自己 wait、自己 signal，用來互斥。empty 和 full 則是一方 wait、另一方 signal：Producer 用掉一個空格，要靠 Consumer 取走資料才會把空格還回來。這種用法是在安排先後順序，不是上鎖。"
+          },
+          {
+            heading: "順序寫反會 deadlock",
+            body:
+              "假設 Producer 先 wait(mutex) 再 wait(empty)，而 buffer 剛好滿了：",
+            points: [
+              { term: "Producer", text: "已經拿到 mutex，卻因為 empty = 0 而睡著，手上還握著 mutex。" },
+              { term: "Consumer", text: "想取出資料讓出空格，卻卡在 wait(mutex)。" },
+              { term: "結果", text: "兩邊互相等待，誰都無法繼續，形成 deadlock。" }
+            ],
+            note:
+              "所以要先確認有空格或有資料，最後才拿 mutex。Consumer 先 wait(mutex) 再 wait(full) 也有同樣的問題，發生在 buffer 為空時。兩個 signal 的順序對調則不會 deadlock，因為 signal 不會讓自己睡著。"
+          }
+        ],
+        pseudocode: `// shared data
+int n;                 // buffer 的格數
+semaphore mutex = 1;   // binary：保護 buffer
+semaphore empty = n;   // counting：一開始有 n 個空格
+semaphore full = 0;    // counting：一開始有 0 個 item
+
+
+// Producer
+while (true) {
+  生產 item nextp;
+
+  wait(empty);         // 有空格嗎？沒有就等
+  wait(mutex);
+  把 nextp 放入 pool 中的 empty buffer;
+  signal(mutex);
+  signal(full);        // 多一個 item，通知 Consumer
+}
+
+
+// Consumer
+while (true) {
+  wait(full);          // 有 item 嗎？沒有就等
+  wait(mutex);
+  從 pool 中有 item 的 buffer 取出一個放入 nextc;
+  signal(mutex);
+  signal(empty);       // 多一個空格，通知 Producer
+
+  消耗 item nextc;
+}`,
+        visual: {
+          src: "assets/producer-consumer-semaphore-visual.svg",
+          alt: "Producer 放入前 wait(empty)、放入後 signal(full)；Consumer 取出前 wait(full)、取出後 signal(empty)；中間的 buffer 由 mutex 保護",
+          caption: "兩邊的 wait 和 signal 剛好交叉：自己等的東西，由對方來補。"
+        },
+        simulation: {
+          metrics: ["empty", "full", "mutex", "buffer（n = 2）"],
+          processes: ["Producer", "Consumer"],
+          states: [
+            { values: ["2", "0", "1", "[空, 空]"], lanes: ["生產 A", "準備取資料"] },
+            { values: ["2", "0", "1", "[空, 空]"], lanes: ["生產 A", "wait(full)：沒有資料，睡著"] },
+            { values: ["1", "0", "0", "[A, 空]"], lanes: ["wait(empty)、wait(mutex) 通過，放入 A", "睡在 full"] },
+            { values: ["1", "0", "1", "[A, 空]"], lanes: ["signal(mutex)、signal(full)：叫醒 Consumer", "被叫醒，這份 full 直接給它，所以 full 仍是 0"] },
+            { values: ["1", "0", "0", "[空, 空]"], lanes: ["生產 B", "wait(mutex) 通過，取出 A"] },
+            { values: ["2", "0", "1", "[空, 空]"], lanes: ["生產 B", "signal(mutex)、signal(empty)：還回一個空格"] },
+            { values: ["0", "2", "1", "[B, C]"], lanes: ["連續放入 B、C，buffer 滿了", "正在使用 A"] },
+            { values: ["0", "2", "1", "[B, C]"], lanes: ["wait(empty)：沒有空格，睡著，但沒有握著 mutex", "正在使用 A"] },
+            { values: ["0", "1", "0", "[空, C]"], lanes: ["睡在 empty", "wait(full)、wait(mutex) 通過，取出 B"] },
+            { values: ["0", "1", "1", "[空, C]"], lanes: ["被叫醒，這個空格直接給它，所以 empty 仍是 0", "signal(mutex)、signal(empty)：叫醒 Producer"] },
+            { values: ["0", "1", "0", "[D, C]"], lanes: ["wait(mutex) 通過，放入 D", "正在使用 B"] },
+            { values: ["0", "2", "1", "[D, C]"], lanes: ["signal(mutex)、signal(full)", "正在使用 B"] }
+          ]
+        },
+        review: [
+          "三個條件：滿了 Producer 等、空了 Consumer 等、存取 buffer 要互斥。",
+          "empty = n 數空格，full = 0 數資料，mutex = 1 負責互斥。",
+          "empty 和 full 都是自己 wait、對方 signal；mutex 是自己 wait、自己 signal。",
+          "先 wait(empty) 或 wait(full)，再 wait(mutex)；寫反可能 deadlock。"
+        ],
+        quiz: [
+          {
+            question: "為什麼 empty 初值是 n，full 初值是 0？",
+            answer: "一開始 buffer 沒有任何資料，所以有 n 個空格、0 格資料。"
+          },
+          {
+            question: "已經有 empty 和 full 了，為什麼還需要 mutex？",
+            answer:
+              "empty 和 full 只管數量。若還有 3 個空格，3 個 Producer 可以同時通過 wait(empty)，可能選到同一格而互相覆蓋，所以要用 mutex 保護。"
+          },
+          {
+            question: "Consumer 先 wait(mutex) 再 wait(full)，什麼時候會 deadlock？",
+            answer: "Buffer 為空時。Consumer 握著 mutex 睡在 full，Producer 拿不到 mutex 就無法放入資料，也就無法 signal(full)。"
+          },
+          {
+            question: "把 signal(mutex) 和 signal(full) 的順序對調，會出錯嗎？",
+            answer: "不會。signal 不會讓自己睡著。只是先 signal(full) 時，被叫醒的 Consumer 可能還要等 mutex 被釋放。"
+          }
+        ]
+      },
+      {
+        id: "producer-consumer-monitor",
+        order: 120,
+        status: "已加入",
+        title: "Producer-Consumer Problem：Monitor 解法",
+        shortTitle: "Producer-Consumer（Monitor）",
+        category: "經典同步問題",
+        summary:
+          "把 buffer 和 insert()、remove() 包進 monitor，互斥自動成立；自己只要用 numItems 檢查數量，並用 full、empty 兩個 condition variable 等待與叫醒。",
+        estimatedMinutes: 25,
+        tags: ["Producer-Consumer", "Bounded Buffer", "Monitor", "Condition Variable"],
+        objectives: [
+          "說明 monitor 解法為什麼不需要 mutex",
+          "理解 full 與 empty 各是誰在等、誰來叫醒",
+          "理解為什麼需要自己用 numItems 記錄資料數量",
+          "能比較 semaphore 與 monitor 兩種解法"
+        ],
+        sections: [
+          {
+            heading: "先看誰負責什麼",
+            body: "問題的三個條件和 semaphore 解法完全相同，只是換人負責。",
+            table: {
+              headers: ["條件", "Semaphore 解法", "Monitor 解法"],
+              rows: [
+                ["存取 buffer 要互斥", "自己寫 wait(mutex)、signal(mutex)", "Monitor 自動保證"],
+                ["滿了 Producer 要等", "wait(empty)", "檢查 numItems == MAX_ITEMS，成立就 full.wait()"],
+                ["空了 Consumer 要等", "wait(full)", "檢查 numItems == 0，成立就 empty.wait()"]
+              ]
+            }
+          },
+          {
+            heading: "兩個 condition variable",
+            body: "名稱代表「我是因為什麼情況而等」。",
+            points: [
+              { term: "full", text: "因為 buffer 滿了而等。Producer 在這裡等，Consumer 取出資料後叫醒它。" },
+              { term: "empty", text: "因為 buffer 空了而等。Consumer 在這裡等，Producer 放入資料後叫醒它。" }
+            ]
+          },
+          {
+            heading: "注意：full、empty 和 semaphore 版本意思相反",
+            body: "兩種解法用了相同的名稱，但等待的人剛好對調。",
+            table: {
+              headers: ["名稱", "Semaphore 解法", "Monitor 解法"],
+              rows: [
+                ["full", "資料的數量，Consumer 執行 wait(full)", "滿了要等的地方，Producer 執行 full.wait()"],
+                ["empty", "空格的數量，Producer 執行 wait(empty)", "空了要等的地方，Consumer 執行 empty.wait()"]
+              ]
+            },
+            note: "記法：semaphore 的名稱是「我需要的東西」，condition variable 的名稱是「我遇到的狀況」。"
+          },
+          {
+            heading: "為什麼要自己記 numItems",
+            body:
+              "Semaphore 本身就有 value，可以記住還剩幾格。Condition variable 沒有數值，只是一條等待的 queue；沒人在等時 signal() 也不會留下記錄。所以要用 numItems 記住數量，先檢查再決定要不要等。"
+          },
+          {
+            heading: "資料放在哪一格？",
+            body:
+              "Semaphore 解法只寫「放入 empty buffer」，沒有指定哪一格。這裡則用 numItems 兼當索引：資料放在 items[numItems]，取出時先減 1 再讀。另一種常見寫法是用 in、out 兩個索引，記錄下一個要放和要取的位置，取出的順序會不同。",
+            table: {
+              headers: ["比較", "只用 numItems", "用 in、out"],
+              rows: [
+                ["依序放入 A、B、C 後，先取出", "C（最後放入的）", "A（最先放入的）"],
+                ["順序", "後進先出，像 stack", "先進先出，像 queue"],
+                ["缺點", "一直有新資料時，舊資料可能很久都輪不到", "要多維護索引"]
+              ]
+            },
+            note: "同步的部分兩種都正確。如果資料必須照順序處理，例如列印工作，就要用先進先出。"
+          },
+          {
+            heading: "在 monitor 裡睡著，不會 deadlock 嗎？",
+            body:
+              "不會。full.wait() 會先交出 monitor 的使用權再睡，所以 Consumer 進得來，能取出資料並叫醒 Producer。這和握著 mutex 睡在 wait(empty) 不同，後者不會自動放開 mutex。"
+          },
+          {
+            heading: "用 if 還是 while？",
+            body: "取決於 signal() 之後誰先執行。本頁沿用前一個主題的 signal and wait，所以用 if。",
+            table: {
+              headers: ["做法", "醒來時條件還成立嗎", "寫法"],
+              rows: [
+                ["Signal and wait（Hoare）", "成立，被叫醒的人立刻接手，中間沒人插隊", "if 就夠"],
+                ["Signal and continue（Mesa）", "不一定，重新進入前可能被別人搶先改變", "必須用 while 再檢查一次"]
+              ]
+            },
+            note: "用 while 在兩種做法下都正確。實際系統大多採用 signal and continue，例如 Java 和 Pthreads，所以寫程式時要用 while。"
+          },
+          {
+            heading: "兩種解法比較",
+            table: {
+              headers: ["比較", "Semaphore", "Monitor"],
+              rows: [
+                ["互斥", "自己寫", "自動提供"],
+                ["記錄數量", "semaphore 的 value", "自己宣告 numItems"],
+                ["同步程式碼的位置", "分散在 Producer 和 Consumer", "集中在 monitor 裡"],
+                ["沒人等時 signal", "value 加 1，會留下記錄", "沒有任何效果"],
+                ["常見錯誤", "wait 順序寫反、漏寫 signal(mutex)", "忘記 signal，或該用 while 卻用 if"]
+              ]
+            }
+          }
+        ],
+        pseudocode: `monitor bounded_buffer {
+  int items[MAX_ITEMS];
+  int numItems = 0;          // 目前有幾格資料，也是下一個要放的位置
+  condition full, empty;     // 滿了 Producer 等 full，空了 Consumer 等 empty
+
+  void insert(int x) {
+    if (numItems == MAX_ITEMS)
+      full.wait();           // 滿了：交出使用權並睡著
+
+    items[numItems] = x;     // 放在最後面
+    numItems++;
+
+    empty.signal();          // 有資料了，叫醒一個 Consumer
+  }
+
+  int remove() {
+    if (numItems == 0)
+      empty.wait();          // 空了：交出使用權並睡著
+
+    numItems--;              // 先減 1，才會指到最後一格資料
+    int x = items[numItems];
+
+    full.signal();           // 有空格了，叫醒一個 Producer
+    return x;
+  }
+}
+
+bounded_buffer pc;           // 所有 process 共用這一個
+
+
+// Producer
+while (true) {
+  生產 item nextp;
+  pc.insert(nextp);          // 不用寫任何 wait / signal
+}
+
+
+// Consumer
+while (true) {
+  nextc = pc.remove();
+  消耗 item nextc;
+}`,
+        visual: {
+          src: "assets/producer-consumer-monitor-visual.svg",
+          alt: "Monitor 內有 buffer 與 numItems，Producer 呼叫 insert()，滿了就在 full 等；Consumer 呼叫 remove()，空了就在 empty 等",
+          caption: "Producer 和 Consumer 只呼叫函式，等待和叫醒都在 monitor 裡面完成。"
+        },
+        simulation: {
+          metrics: ["numItems（MAX_ITEMS = 1）", "buffer", "在 full 等", "在 empty 等", "使用權"],
+          processes: ["Producer", "Consumer"],
+          states: [
+            { values: ["0", "空", "無", "無", "無"], lanes: ["生產 A", "準備呼叫 remove()"] },
+            { values: ["0", "空", "無", "無", "Consumer"], lanes: ["生產 A", "進入 remove()，發現 numItems == 0"] },
+            { values: ["0", "空", "無", "Consumer", "無"], lanes: ["準備呼叫 insert(A)", "empty.wait()：交出使用權後睡著"] },
+            { values: ["1", "A", "無", "Consumer", "Producer"], lanes: ["進入 insert(A)，放入 A，numItems++", "睡在 empty"] },
+            { values: ["1", "A", "無", "無", "Producer 交給 Consumer"], lanes: ["empty.signal()：叫醒 Consumer，自己暫停", "被叫醒"] },
+            { values: ["0", "空", "無", "無", "Consumer"], lanes: ["暫停中", "從 wait() 後面繼續，取出 A，numItems--"] },
+            { values: ["0", "空", "無", "無", "Consumer 交給 Producer"], lanes: ["恢復執行", "full.signal() 沒人在等，無效果；離開"] },
+            { values: ["1", "B", "無", "無", "Producer"], lanes: ["離開後再次進入 insert(B)，放入 B", "正在使用 A"] },
+            { values: ["1", "B", "Producer", "無", "無"], lanes: ["離開後呼叫 insert(C)，numItems == MAX_ITEMS，full.wait() 睡著", "正在使用 A"] },
+            { values: ["0", "空", "Producer", "無", "Consumer"], lanes: ["睡在 full", "進入 remove()，取出 B，numItems--"] },
+            { values: ["0", "空", "無", "無", "Consumer 交給 Producer"], lanes: ["被叫醒", "full.signal()：叫醒 Producer，自己暫停"] },
+            { values: ["1", "C", "無", "無", "Producer"], lanes: ["從 wait() 後面繼續，放入 C，numItems++", "暫停中"] },
+            { values: ["1", "C", "無", "無", "Producer 交給 Consumer"], lanes: ["empty.signal() 沒人在等，無效果；離開", "恢復執行，帶著 B 離開"] }
+          ]
+        },
+        review: [
+          "互斥由 monitor 保證，自己只處理「滿了等、空了等」。",
+          "Producer 在 full 等、signal empty；Consumer 在 empty 等、signal full。",
+          "Condition variable 不會記數，所以要用 numItems 判斷。",
+          "Signal and wait 用 if 就夠；signal and continue 必須用 while。"
+        ],
+        quiz: [
+          {
+            question: "Monitor 解法為什麼不需要 mutex？",
+            answer: "Monitor 保證同一時間只有一個 process 在裡面執行，而 buffer 只能透過 insert() 和 remove() 存取，所以已經互斥。"
+          },
+          {
+            question: "Producer 在 insert() 裡面睡著，Consumer 還進得去 monitor 嗎？",
+            answer: "可以。full.wait() 會先交出使用權再睡，Consumer 才能進去取資料並叫醒它。"
+          },
+          {
+            question: "為什麼每次放入資料都呼叫 empty.signal()，不先檢查有沒有人在等？",
+            answer: "沒人在等時，condition variable 的 signal() 沒有任何效果，所以直接呼叫也不會出錯。"
+          },
+          {
+            question: "在 signal and continue 下，remove() 用 if 可能出什麼錯？",
+            answer:
+              "Consumer 1 被叫醒後、重新進入前，Consumer 2 可能先把唯一的資料拿走。Consumer 1 若不重新檢查 numItems，就會從空的 buffer 取資料。"
           }
         ]
       }

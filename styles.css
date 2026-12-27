@@ -427,8 +427,10 @@ a {
 .topic-sidebar {
   position: sticky;
   top: 92px;
-  display: grid;
+  display: flex;
+  flex-direction: column;
   gap: 14px;
+  max-height: calc(100vh - 110px);
 }
 
 .back-link,
@@ -443,18 +445,94 @@ a {
 }
 
 .sidebar-topics {
-  display: grid;
+  display: flex;
+  flex-direction: column;
   gap: 8px;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-gutter: stable;
 }
 
-.sidebar-unit-label {
-  margin: 10px 0 2px;
+.sidebar-topics .sidebar-unit {
+  flex: none;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--paper);
+}
+
+.sidebar-unit summary {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px;
+  border-radius: 8px;
   color: var(--green);
-  font-size: 13px;
   font-weight: 900;
+  cursor: pointer;
+  list-style: none;
 }
 
-.sidebar-topics a.active {
+.sidebar-unit summary::-webkit-details-marker {
+  display: none;
+}
+
+.sidebar-unit summary::after {
+  content: "⌄";
+  line-height: 1;
+}
+
+.sidebar-unit[open] summary::after {
+  content: "⌃";
+}
+
+.sidebar-unit summary:hover {
+  background: #eef3ee;
+}
+
+.sidebar-unit summary:focus-visible,
+.sidebar-topics a:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: -2px;
+}
+
+.sidebar-unit.is-current:not([open]) summary {
+  background: #f8df8c;
+  color: var(--ink);
+}
+
+.sidebar-unit-count {
+  margin-left: auto;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.sidebar-unit-topics {
+  display: grid;
+  gap: 4px;
+  padding: 0 6px 6px;
+}
+
+.sidebar-topics .sidebar-unit-topics a {
+  padding: 9px 10px;
+  border-color: transparent;
+  font-size: 15px;
+}
+
+.sidebar-topics .sidebar-unit-topics a:hover {
+  border-color: var(--line);
+}
+
+.sidebar-empty {
+  margin: 0;
+  padding: 6px 10px;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.sidebar-topics .sidebar-unit-topics a.active {
   border-color: var(--ink);
   color: var(--ink);
   background: #f8df8c;
@@ -688,6 +766,10 @@ pre code {
   overflow: hidden;
 }
 
+.sim-processes.has-long-names .process-lane {
+  grid-template-columns: 100px 1fr;
+}
+
 .process-lane strong {
   display: grid;
   height: 100%;
@@ -782,6 +864,7 @@ details p {
 
   .topic-sidebar {
     position: static;
+    max-height: none;
   }
 }
 
