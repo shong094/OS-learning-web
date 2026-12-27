@@ -1912,6 +1912,202 @@ do {
             answer: "Starvation。Reader 仍然持續在執行，只是 writer 可能一直輪不到。"
           }
         ]
+      },
+      {
+        id: "dining-philosophers-semaphore",
+        order: 140,
+        status: "已加入",
+        title: "Dining-Philosophers Problem：Semaphore 解法",
+        shortTitle: "Dining-Philosophers（Semaphore）",
+        category: "經典同步問題",
+        summary:
+          "五位哲學家圍坐一圈，相鄰兩人共用一支筷子，要拿到左右兩支才能吃。每支筷子用一個 semaphore 表示就能互斥，但五人同時先拿左邊時會 deadlock，需要額外的限制來避免。",
+        estimatedMinutes: 25,
+        tags: ["Dining-Philosophers", "Semaphore", "Deadlock", "Circular Wait"],
+        objectives: [
+          "說明哲學家與筷子各自代表什麼",
+          "看懂 chopstick[i] 與 chopstick[(i + 1) % 5] 的意思",
+          "逐步說明基本版為什麼會 deadlock",
+          "說出三種避免 deadlock 的做法與原因"
+        ],
+        sections: [
+          {
+            heading: "問題是什麼",
+            body:
+              "五位哲學家圍著圓桌，每兩人之間放一支筷子，總共只有五支。哲學家只做兩件事：思考和吃飯。吃飯要同時拿到左右兩支筷子，吃完再放回去。",
+            points: [
+              { term: "哲學家", text: "代表 process。" },
+              { term: "筷子", text: "代表一次只能給一個 process 使用的資源。" },
+              { term: "想解決的問題", text: "每個 process 都需要多個資源時，怎麼分配才不會卡死。" }
+            ],
+            note: "相鄰的兩人共用一支筷子，不能同時吃。所以五個人最多只有兩個人能同時吃。"
+          },
+          {
+            heading: "每支筷子一個 semaphore",
+            body:
+              "筷子一次只能給一個人用，所以宣告 chopstick[5]，每個初值都是 1。拿筷子是 wait，放下是 signal。",
+            table: {
+              headers: ["哲學家", "左邊 chopstick[i]", "右邊 chopstick[(i + 1) % 5]"],
+              rows: [
+                ["P0", "0", "1"],
+                ["P1", "1", "2"],
+                ["P2", "2", "3"],
+                ["P3", "3", "4"],
+                ["P4", "4", "0（繞回第一支）"]
+              ]
+            },
+            note: "% 5 是因為圍成一圈：P4 的右邊是第 0 支。"
+          },
+          {
+            heading: "基本版為什麼會 deadlock",
+            body: "基本版保證相鄰的人不會同時吃，互斥是正確的。問題出在五個人同時肚子餓：",
+            points: [
+              { term: "第 1 步", text: "每個人都拿起左邊的筷子，五支全部被拿走。" },
+              { term: "第 2 步", text: "每個人都等右邊那支，但它正在鄰居手上。" },
+              { term: "結果", text: "沒有人吃得到，也就沒有人會放下筷子，全部永遠等下去。" }
+            ],
+            note: "P0 等 P1、P1 等 P2，一路等到 P4 又等 P0，繞成一圈，這叫 circular wait。"
+          },
+          {
+            heading: "三種避免 deadlock 的做法",
+            table: {
+              headers: ["做法", "怎麼做", "為什麼有效"],
+              rows: [
+                [
+                  "最多 4 人同時拿筷子",
+                  "加一個 semaphore room = 4，拿筷子前先 wait(room)",
+                  "4 個人分 5 支筷子，至少有一人能拿到兩支"
+                ],
+                [
+                  "兩支都能拿時才拿",
+                  "在 critical section 裡檢查並一次拿兩支",
+                  "不會有人拿著一支等另一支"
+                ],
+                [
+                  "奇偶數順序不同",
+                  "奇數號先左後右，偶數號先右後左",
+                  "不會所有人都往同一個方向等，繞不成一圈"
+                ]
+              ]
+            },
+            note: "下方的程式碼示範第一種和第三種。模擬則先跑基本版到 deadlock，再用 room = 4 重跑一次。"
+          },
+          {
+            heading: "沒有 deadlock，不代表沒有 starvation",
+            body:
+              "Deadlock 是全部的人都卡住。Starvation 是別人都能吃，只有某個人一直輪不到，例如左右鄰居輪流吃。避免 deadlock 之後，會不會 starvation 還要看 semaphore 叫醒等待者的順序；先到先叫醒會比較公平。"
+          }
+        ],
+        pseudocode: `// 共用變數
+semaphore chopstick[5] = {1, 1, 1, 1, 1};
+
+
+// 基本版：哲學家 i（可能 deadlock）
+do {
+  思考
+
+  wait(chopstick[i]);            // 拿左邊
+  wait(chopstick[(i + 1) % 5]);  // 拿右邊，可能握著左邊睡著
+
+  吃飯
+
+  signal(chopstick[i]);          // 放下左邊
+  signal(chopstick[(i + 1) % 5]);  // 放下右邊
+} while (true);
+
+
+// 修正一：最多 4 人同時拿筷子
+semaphore room = 4;
+
+do {
+  思考
+
+  wait(room);                    // 第 5 個人在這裡等，手上沒有筷子
+  wait(chopstick[i]);
+  wait(chopstick[(i + 1) % 5]);
+
+  吃飯
+
+  signal(chopstick[i]);
+  signal(chopstick[(i + 1) % 5]);
+  signal(room);                  // 離開，讓等待的人進來
+} while (true);
+
+
+// 修正二：奇偶數拿的順序不同
+do {
+  思考
+
+  if (i % 2 == 1) {              // 奇數：先左後右
+    wait(chopstick[i]);
+    wait(chopstick[(i + 1) % 5]);
+  } else {                       // 偶數：先右後左
+    wait(chopstick[(i + 1) % 5]);
+    wait(chopstick[i]);
+  }
+
+  吃飯
+
+  signal(chopstick[i]);          // 放下的順序不影響
+  signal(chopstick[(i + 1) % 5]);
+} while (true);`,
+        visual: {
+          src: "assets/dining-philosophers-visual.svg",
+          alt: "五位哲學家圍著圓桌，每人都拿著左邊的筷子，並等待右邊鄰居手上的筷子，形成循環等待",
+          caption: "Deadlock 的瞬間：每個人都握著左邊那支，等右邊那支，等待的方向剛好繞成一圈。"
+        },
+        simulation: {
+          metrics: ["版本", "chopstick[0～4]", "room"],
+          processes: ["P0", "P1", "P2", "P3", "P4"],
+          states: [
+            { values: ["基本版", "1 1 1 1 1", "未使用"], lanes: ["思考", "思考", "思考", "思考", "思考"] },
+            { values: ["基本版", "0 0 1 1 1", "未使用"], lanes: ["拿到 0、1，吃飯", "思考", "思考", "思考", "思考"] },
+            { values: ["基本版", "0 0 0 0 1", "未使用"], lanes: ["吃飯", "思考", "拿到 2、3，吃飯（不相鄰，可同時吃）", "思考", "思考"] },
+            { values: ["基本版", "0 0 0 0 1", "未使用"], lanes: ["吃飯", "wait(chopstick[1])：P0 在用，睡著", "吃飯", "思考", "思考"] },
+            { values: ["基本版", "1 0 0 0 1", "未使用"], lanes: ["放下 0、1，思考", "拿到 1，再等 2，睡著", "吃飯", "思考", "思考"] },
+            { values: ["基本版", "1 0 0 1 1", "未使用"], lanes: ["思考", "拿到 2，吃飯", "放下 2、3，思考", "思考", "思考"] },
+            { values: ["基本版", "1 1 1 1 1", "未使用"], lanes: ["思考", "放下 1、2，思考", "思考", "思考", "思考"] },
+            { values: ["基本版", "0 0 0 0 0", "未使用"], lanes: ["同時餓了，拿到左邊 0", "拿到左邊 1", "拿到左邊 2", "拿到左邊 3", "拿到左邊 4"] },
+            { values: ["基本版：deadlock", "0 0 0 0 0", "未使用"], lanes: ["握著 0，等 P1 的 1", "握著 1，等 P2 的 2", "握著 2，等 P3 的 3", "握著 3，等 P4 的 4", "握著 4，等 P0 的 0"] },
+            { values: ["room = 4，重新開始", "1 1 1 1 1", "4"], lanes: ["同時餓了", "同時餓了", "同時餓了", "同時餓了", "同時餓了"] },
+            { values: ["room = 4", "0 0 0 0 1", "0"], lanes: ["wait(room) 通過，拿到左邊 0", "wait(room) 通過，拿到左邊 1", "wait(room) 通過，拿到左邊 2", "wait(room) 通過，拿到左邊 3", "wait(room)：滿 4 人，睡著，手上沒有筷子"] },
+            { values: ["room = 4", "0 0 0 0 0", "0"], lanes: ["等 1", "等 2", "等 3", "右邊的 4 沒人拿，拿到後吃飯", "睡在 room"] },
+            { values: ["room = 4", "0 0 0 0 1", "0"], lanes: ["等 1", "等 2", "拿到 3，吃飯", "放下 3、4，signal(room)，思考", "被叫醒，名額直接給它"] },
+            { values: ["room = 4", "0 0 0 0 0", "0"], lanes: ["等 1", "等 2", "吃飯", "思考", "拿到左邊 4，等 0"] },
+            { values: ["room = 4", "0 0 0 1 0", "1"], lanes: ["等 1", "拿到 2，吃飯", "放下 2、3，signal(room)，思考", "思考", "等 0"] },
+            { values: ["room = 4", "0 0 1 1 0", "2"], lanes: ["拿到 1，吃飯", "放下 1、2，signal(room)，思考", "思考", "思考", "等 0"] },
+            { values: ["room = 4", "0 1 1 1 0", "3"], lanes: ["放下 0、1，signal(room)，思考", "思考", "思考", "思考", "拿到 0，吃飯"] },
+            { values: ["room = 4：全部吃過", "1 1 1 1 1", "4"], lanes: ["思考", "思考", "思考", "思考", "放下 4、0，signal(room)，思考"] }
+          ]
+        },
+        review: [
+          "每支筷子是一個初值為 1 的 semaphore，哲學家 i 需要 chopstick[i] 和 chopstick[(i + 1) % 5]。",
+          "基本版能保證互斥，但五人同時先拿左邊時會 deadlock。",
+          "Deadlock 的原因是每個人都握著一支、等另一支，而且等待繞成一圈。",
+          "修正方法：最多 4 人同時拿、兩支都能拿時才拿、奇偶數順序不同。"
+        ],
+        quiz: [
+          {
+            question: "為什麼筷子的 semaphore 初值是 1？",
+            answer: "每支筷子只有一份，一次只能給一個人用。wait 之後變成 0，另一個人就要等。"
+          },
+          {
+            question: "基本版有沒有違反互斥？",
+            answer: "沒有。同一支筷子不會同時在兩個人手上，相鄰的人也不會同時吃。它的問題是可能 deadlock。"
+          },
+          {
+            question: "為什麼限制最多 4 人同時拿筷子，就不會 deadlock？",
+            answer: "就算 4 個人各拿一支，桌上還剩一支，一定有人能拿到第二支。他吃完放下，其他人就能繼續。"
+          },
+          {
+            question: "如果 5 個人都改成先拿右邊、再拿左邊，能避免 deadlock 嗎？",
+            answer: "不能。所有人的方向仍然相同，只是改成大家都握著右邊等左邊，一樣會繞成一圈。必須有人的順序和別人不同。"
+          },
+          {
+            question: "先 signal 左邊或先 signal 右邊，會影響 deadlock 嗎？",
+            answer: "不會。signal 不會讓自己睡著，會造成問題的是 wait 的順序。"
+          }
+        ]
       }
     ]
   }

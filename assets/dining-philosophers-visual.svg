@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 430" role="img" aria-labelledby="title desc">
+  <title id="title">Dining philosophers deadlock</title>
+  <desc id="desc">Five philosophers sit around a table. Each holds the left chopstick and waits for the right one, forming a circular wait.</desc>
+  <rect width="760" height="430" fill="#eaf0ef"/>
+  <path d="M0 70h760M0 140h760M0 210h760M0 280h760M0 350h760M95 0v430M190 0v430M285 0v430M380 0v430M475 0v430M570 0v430M665 0v430" stroke="#d2ddd8" stroke-width="2"/>
+  <circle cx="380" cy="215" r="104" fill="#ffffff" stroke="#1f2522" stroke-width="4"/>
+  <g stroke="#1f2522" stroke-width="8" stroke-linecap="round">
+    <path d="M411 173L432 144"/>
+    <path d="M349 173L328 144"/>
+    <path d="M331 231L296 242"/>
+    <path d="M380 267L380 303"/>
+    <path d="M429 231L464 242"/>
+  </g>
+  <g fill="none" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M400 83L431 129" stroke="#2f6f4e"/>
+    <path d="M420 124L431 129L430 117" stroke="#2f6f4e"/>
+    <path d="M360 83L329 129" stroke="#ba4a3b" stroke-dasharray="9 8"/>
+    <path d="M330 117L329 129L340 124" stroke="#ba4a3b"/>
+    <path d="M261 155L314 140" stroke="#2f6f4e"/>
+    <path d="M306 149L314 140L302 137" stroke="#2f6f4e"/>
+    <path d="M248 193L283 237" stroke="#ba4a3b" stroke-dasharray="9 8"/>
+    <path d="M271 232L283 237L281 225" stroke="#ba4a3b"/>
+    <path d="M286 310L288 255" stroke="#2f6f4e"/>
+    <path d="M294 265L288 255L282 265" stroke="#2f6f4e"/>
+    <path d="M319 334L371 314" stroke="#ba4a3b" stroke-dasharray="9 8"/>
+    <path d="M363 324L371 314L359 312" stroke="#ba4a3b"/>
+    <path d="M441 334L389 314" stroke="#2f6f4e"/>
+    <path d="M401 312L389 314L397 324" stroke="#2f6f4e"/>
+    <path d="M474 310L472 255" stroke="#ba4a3b" stroke-dasharray="9 8"/>
+    <path d="M478 265L472 255L466 265" stroke="#ba4a3b"/>
+    <path d="M512 193L477 237" stroke="#2f6f4e"/>
+    <path d="M479 225L477 237L489 232" stroke="#2f6f4e"/>
+    <path d="M499 155L446 140" stroke="#ba4a3b" stroke-dasharray="9 8"/>
+    <path d="M458 137L446 140L454 149" stroke="#ba4a3b"/>
+    <path d="M28 150h40" stroke="#2f6f4e"/>
+    <path d="M28 190h40" stroke="#ba4a3b" stroke-dasharray="9 8"/>
+  </g>
+  <g font-family="Arial, sans-serif" text-anchor="middle" fill="#1f2522">
+    <circle cx="380" cy="53" r="31" fill="#f2c14e" stroke="#1f2522" stroke-width="4"/>
+    <text x="380" y="61" font-size="22" font-weight="700">P0</text>
+    <circle cx="226" cy="165" r="31" fill="#f2c14e" stroke="#1f2522" stroke-width="4"/>
+    <text x="226" y="173" font-size="22" font-weight="700">P1</text>
+    <circle cx="285" cy="346" r="31" fill="#f2c14e" stroke="#1f2522" stroke-width="4"/>
+    <text x="285" y="354" font-size="22" font-weight="700">P2</text>
+    <circle cx="475" cy="346" r="31" fill="#f2c14e" stroke="#1f2522" stroke-width="4"/>
+    <text x="475" y="354" font-size="22" font-weight="700">P3</text>
+    <circle cx="534" cy="165" r="31" fill="#f2c14e" stroke="#1f2522" stroke-width="4"/>
+    <text x="534" y="173" font-size="22" font-weight="700">P4</text>
+    <text x="399" y="195" font-size="19" font-weight="700">0</text>
+    <text x="361" y="195" font-size="19" font-weight="700">1</text>
+    <text x="349" y="232" font-size="19" font-weight="700">2</text>
+    <text x="380" y="255" font-size="19" font-weight="700">3</text>
+    <text x="411" y="232" font-size="19" font-weight="700">4</text>
+    <text x="78" y="156" font-size="17" text-anchor="start">拿著左邊</text>
+    <text x="78" y="196" font-size="17" text-anchor="start">等待右邊</text>
+    <rect x="590" y="126" width="150" height="88" rx="8" fill="#ba4a3b" stroke="#1f2522" stroke-width="4"/>
+    <text x="665" y="164" font-size="22" font-weight="700" fill="#ffffff">Deadlock</text>
+    <text x="665" y="192" font-size="16" fill="#ffffff">沒有人能吃</text>
+  </g>
+</svg>
